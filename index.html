@@ -1,0 +1,2325 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Rincón Digital | Gorras, Ropa & Control de Ventas</title>
+  <link rel="icon" type="image/png" href="./logo/logo.png" />
+  <link rel="apple-touch-icon" href="./logo/logo.png" />
+  <style>
+    :root {
+      --bg-black: #000000;
+      --bg-panel: #0a0a0a;
+      --bg-elevated: #111113;
+      --border-subtle: #1f1f23;
+      --border-zinc: #27272a;
+      --text-main: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --text-dim: #71717a;
+      --vino-950: #4c0519;
+      --vino-900: #881337;
+      --vino-800: #9f1239;
+      --vino-700: #be123c;
+      --vino-600: #e11d48;
+      --vino-500: #f43f5e;
+      --rose-200: #fecdd3;
+      --rose-300: #fda4af;
+      --rose-400: #fb7185;
+      --emerald-400: #34d399;
+      --emerald-500: #10b981;
+      --emerald-600: #059669;
+      --amber-300: #fcd34d;
+      --amber-400: #fbbf24;
+      --amber-500: #f59e0b;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background-color: var(--bg-black);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+    ::selection { background: var(--vino-900); color: #fff; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0a0a0a; }
+    ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #881337; }
+    button, input, select { font-family: inherit; color: inherit; }
+    button { background: none; border: none; }
+    input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1); cursor: pointer; }
+
+    @keyframes slideInRight { from { transform: translate3d(100%, 0, 0); opacity: 0; } to { transform: translate3d(0, 0, 0); opacity: 1; } }
+    @keyframes fadeIn { from { opacity: 0; transform: translate3d(0, 4px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+    .toast-enter { animation: slideInRight .22s cubic-bezier(.16, 1, .3, 1) forwards; }
+    .view-animate { animation: fadeIn .16s ease-out forwards; }
+    .animate-pulse { animation: pulse 2s cubic-bezier(.4, 0, .6, 1) infinite; }
+
+    .hidden { display: none !important; }
+    .block { display: block; }
+    .inline-flex { display: inline-flex; }
+    .flex { display: flex; }
+    .grid { display: grid; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-start { align-items: flex-start; }
+    .items-center { align-items: center; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-end { justify-content: flex-end; }
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .fixed { position: fixed; }
+    .sticky { position: sticky; }
+    .inset-0 { inset: 0; }
+    .inset-y-0 { top: 0; bottom: 0; }
+    .top-0 { top: 0; }
+    .top-3 { top: .75rem; }
+    .top-4 { top: 1rem; }
+    .right-3 { right: .75rem; }
+    .right-3\.5 { right: .875rem; }
+    .right-4 { right: 1rem; }
+    .bottom-2\.5 { bottom: .625rem; }
+    .left-0 { left: 0; }
+    .left-3 { left: .75rem; }
+    .left-3\.5 { left: .875rem; }
+    .z-10 { z-index: 10; }
+    .z-20 { z-index: 20; }
+    .z-30 { z-index: 30; }
+    .z-40 { z-index: 40; }
+    .z-50 { z-index: 50; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+    .pointer-events-none { pointer-events: none; }
+    .pointer-events-auto { pointer-events: auto; }
+    .cursor-pointer { cursor: pointer; }
+    .cursor-default { cursor: default; }
+    .cursor-not-allowed { cursor: not-allowed; }
+
+    .w-full { width: 100%; }
+    .w-64 { width: 16rem; }
+    .w-16 { width: 4rem; }
+    .w-14 { width: 3.5rem; }
+    .w-11 { width: 2.75rem; }
+    .w-10 { width: 2.5rem; }
+    .w-9 { width: 2.25rem; }
+    .w-8 { width: 2rem; }
+    .w-5 { width: 1.25rem; }
+    .w-4 { width: 1rem; }
+    .w-3\.5 { width: .875rem; }
+    .w-2 { width: .5rem; }
+    .w-1\.5 { width: .375rem; }
+    .h-full { height: 100%; }
+    .h-48 { height: 12rem; }
+    .h-44 { height: 11rem; }
+    .h-40 { height: 10rem; }
+    .h-16 { height: 4rem; }
+    .h-14 { height: 3.5rem; }
+    .h-11 { height: 2.75rem; }
+    .h-10 { height: 2.5rem; }
+    .h-9 { height: 2.25rem; }
+    .h-8 { height: 2rem; }
+    .h-5 { height: 1.25rem; }
+    .h-4 { height: 1rem; }
+    .h-3\.5 { height: .875rem; }
+    .h-2 { height: .5rem; }
+    .h-1\.5 { height: .375rem; }
+    .h-fit { height: fit-content; }
+    .min-h-screen { min-height: 100vh; }
+    .min-w-0 { min-width: 0; }
+    .max-w-sm { max-width: 24rem; }
+    .max-w-md { max-width: 28rem; }
+    .max-w-lg { max-width: 32rem; }
+    .max-w-7xl { max-width: 80rem; }
+    .max-h-44 { max-height: 11rem; }
+    .max-h-60 { max-height: 15rem; }
+    .max-h-\[72vh\] { max-height: 72vh; }
+    .max-h-\[92vh\] { max-height: 92vh; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .mx-1 { margin-left: .25rem; margin-right: .25rem; }
+    .mx-3 { margin-left: .75rem; margin-right: .75rem; }
+    .mt-0\.5 { margin-top: .125rem; }
+    .mt-1 { margin-top: .25rem; }
+    .mt-1\.5 { margin-top: .375rem; }
+    .mt-2 { margin-top: .5rem; }
+    .mt-3 { margin-top: .75rem; }
+    .mt-4 { margin-top: 1rem; }
+    .mt-5 { margin-top: 1.25rem; }
+    .mt-8 { margin-top: 2rem; }
+    .mb-1 { margin-bottom: .25rem; }
+    .mb-2 { margin-bottom: .5rem; }
+    .mb-3 { margin-bottom: .75rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .p-1 { padding: .25rem; }
+    .p-1\.5 { padding: .375rem; }
+    .p-3 { padding: .75rem; }
+    .p-3\.5 { padding: .875rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .p-8 { padding: 2rem; }
+    .p-10 { padding: 2.5rem; }
+    .px-2 { padding-left: .5rem; padding-right: .5rem; }
+    .px-2\.5 { padding-left: .625rem; padding-right: .625rem; }
+    .px-3 { padding-left: .75rem; padding-right: .75rem; }
+    .px-3\.5 { padding-left: .875rem; padding-right: .875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .py-0\.5 { padding-top: .125rem; padding-bottom: .125rem; }
+    .py-1 { padding-top: .25rem; padding-bottom: .25rem; }
+    .py-1\.5 { padding-top: .375rem; padding-bottom: .375rem; }
+    .py-2 { padding-top: .5rem; padding-bottom: .5rem; }
+    .py-2\.5 { padding-top: .625rem; padding-bottom: .625rem; }
+    .py-3 { padding-top: .75rem; padding-bottom: .75rem; }
+    .py-3\.5 { padding-top: .875rem; padding-bottom: .875rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+    .py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+    .pt-1 { padding-top: .25rem; }
+    .pt-2 { padding-top: .5rem; }
+    .pt-2\.5 { padding-top: .625rem; }
+    .pt-3 { padding-top: .75rem; }
+    .pt-4 { padding-top: 1rem; }
+    .pb-0 { padding-bottom: 0; }
+    .pr-1 { padding-right: .25rem; }
+    .pr-3 { padding-right: .75rem; }
+    .pr-3\.5 { padding-right: .875rem; }
+    .pr-10 { padding-right: 2.5rem; }
+    .pl-3\.5 { padding-left: .875rem; }
+    .pl-10 { padding-left: 2.5rem; }
+    .gap-1\.5 { gap: .375rem; }
+    .gap-2 { gap: .5rem; }
+    .gap-2\.5 { gap: .625rem; }
+    .gap-3 { gap: .75rem; }
+    .gap-3\.5 { gap: .875rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-5 { gap: 1.25rem; }
+    .gap-6 { gap: 1.5rem; }
+    .gap-x-4 { column-gap: 1rem; }
+    .gap-y-1 { row-gap: .25rem; }
+    .space-y-1\.5 > * + * { margin-top: .375rem; }
+    .space-y-2 > * + * { margin-top: .5rem; }
+    .space-y-2\.5 > * + * { margin-top: .625rem; }
+    .space-y-3 > * + * { margin-top: .75rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .space-y-5 > * + * { margin-top: 1.25rem; }
+    .space-y-6 > * + * { margin-top: 1.5rem; }
+
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .col-span-full { grid-column: 1 / -1; }
+
+    .text-\[10px\] { font-size: 10px; }
+    .text-\[11px\] { font-size: 11px; }
+    .text-xs { font-size: .75rem; line-height: 1rem; }
+    .text-sm { font-size: .875rem; line-height: 1.25rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .uppercase { text-transform: uppercase; }
+    .capitalize { text-transform: capitalize; }
+    .italic { font-style: italic; }
+    .tracking-tight { letter-spacing: -.025em; }
+    .tracking-wider { letter-spacing: .05em; }
+    .leading-none { line-height: 1; }
+    .leading-tight { line-height: 1.25; }
+    .leading-snug { line-height: 1.375; }
+    .leading-relaxed { line-height: 1.625; }
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .whitespace-nowrap { white-space: nowrap; }
+
+    .bg-black { background-color: #000000; }
+    .bg-black\/60 { background-color: rgba(0, 0, 0, .6); }
+    .bg-black\/75 { background-color: rgba(0, 0, 0, .75); }
+    .bg-black\/80 { background-color: rgba(0, 0, 0, .8); }
+    .bg-black\/90 { background-color: rgba(0, 0, 0, .9); }
+    .bg-\[\#0a0a0a\] { background-color: #0a0a0a; }
+    .bg-zinc-950 { background-color: #09090b; }
+    .bg-zinc-950\/60 { background-color: rgba(9, 9, 11, .6); }
+    .bg-zinc-950\/70 { background-color: rgba(9, 9, 11, .7); }
+    .bg-zinc-950\/90 { background-color: rgba(9, 9, 11, .9); }
+    .bg-zinc-900 { background-color: #18181b; }
+    .bg-zinc-900\/90 { background-color: rgba(24, 24, 27, .9); }
+    .bg-zinc-800 { background-color: #27272a; }
+    .bg-white { background-color: #ffffff; }
+    .bg-vinotinto-950 { background-color: var(--vino-950); }
+    .bg-vinotinto-950\/30 { background-color: rgba(76, 5, 25, .3); }
+    .bg-vinotinto-950\/35 { background-color: rgba(76, 5, 25, .35); }
+    .bg-vinotinto-950\/70 { background-color: rgba(76, 5, 25, .7); }
+    .bg-vinotinto-900\/20 { background-color: rgba(136, 19, 55, .2); }
+    .bg-vinotinto-900\/25 { background-color: rgba(136, 19, 55, .25); }
+    .bg-vinotinto-900\/50 { background-color: rgba(136, 19, 55, .5); }
+    .bg-vinotinto-800 { background-color: var(--vino-800); }
+    .bg-vinotinto-800\/60 { background-color: rgba(159, 18, 57, .6); }
+    .bg-emerald-950\/20 { background-color: rgba(2, 44, 34, .2); }
+    .bg-emerald-950\/30 { background-color: rgba(2, 44, 34, .3); }
+    .bg-emerald-950\/60 { background-color: rgba(2, 44, 34, .6); }
+    .bg-emerald-600 { background-color: var(--emerald-600); }
+    .bg-emerald-500 { background-color: var(--emerald-500); }
+    .bg-emerald-500\/5 { background-color: rgba(16, 185, 129, .05); }
+    .bg-emerald-500\/10 { background-color: rgba(16, 185, 129, .1); }
+    .bg-emerald-500\/15 { background-color: rgba(16, 185, 129, .15); }
+    .bg-amber-500\/5 { background-color: rgba(245, 158, 11, .05); }
+    .bg-amber-500\/10 { background-color: rgba(245, 158, 11, .1); }
+    .bg-amber-500\/15 { background-color: rgba(245, 158, 11, .15); }
+    .bg-rose-500 { background-color: var(--vino-500); }
+    .bg-rose-500\/15 { background-color: rgba(244, 63, 94, .15); }
+
+    .bg-gradient-to-r { background-image: linear-gradient(to right, var(--tw-gradient-from), var(--tw-gradient-to)); }
+    .bg-gradient-to-br { background-image: linear-gradient(to bottom right, var(--tw-gradient-from), var(--tw-gradient-via, var(--tw-gradient-to)), var(--tw-gradient-to)); }
+    .bg-gradient-to-t { background-image: linear-gradient(to top, var(--tw-gradient-from), var(--tw-gradient-via, transparent), var(--tw-gradient-to)); }
+    .from-vinotinto-950 { --tw-gradient-from: #4c0519; }
+    .from-vinotinto-900 { --tw-gradient-from: #881337; }
+    .from-vinotinto-800 { --tw-gradient-from: #9f1239; }
+    .from-zinc-950 { --tw-gradient-from: #09090b; }
+    .from-black\/80 { --tw-gradient-from: rgba(0, 0, 0, .8); }
+    .via-\[\#140509\] { --tw-gradient-via: #140509; }
+    .via-\[\#120408\] { --tw-gradient-via: #120408; }
+    .via-black\/15 { --tw-gradient-via: rgba(0, 0, 0, .15); }
+    .to-vinotinto-950 { --tw-gradient-to: #4c0519; }
+    .to-vinotinto-800 { --tw-gradient-to: #9f1239; }
+    .to-vinotinto-700 { --tw-gradient-to: #be123c; }
+    .to-\[\#0a0a0a\] { --tw-gradient-to: #0a0a0a; }
+    .to-black { --tw-gradient-to: #000000; }
+    .to-transparent { --tw-gradient-to: transparent; }
+
+    .text-white { color: #ffffff; }
+    .text-zinc-100 { color: #f4f4f5; }
+    .text-zinc-200 { color: #e4e4e7; }
+    .text-zinc-300 { color: #d4d4d8; }
+    .text-zinc-400 { color: #a1a1aa; }
+    .text-zinc-500 { color: #71717a; }
+    .text-zinc-600 { color: #52525b; }
+    .text-zinc-700 { color: #3f3f46; }
+    .text-rose-200 { color: var(--rose-200); }
+    .text-rose-300 { color: var(--rose-300); }
+    .text-rose-400 { color: var(--rose-400); }
+    .text-emerald-300 { color: #6ee7b7; }
+    .text-emerald-400 { color: var(--emerald-400); }
+    .text-amber-200 { color: #fde68a; }
+    .text-amber-300 { color: var(--amber-300); }
+    .text-amber-400 { color: var(--amber-400); }
+    .placeholder-zinc-600::placeholder { color: #52525b; }
+
+    .border { border: 1px solid var(--border-subtle); }
+    .border-t { border-top: 1px solid var(--border-subtle); }
+    .border-b { border-bottom: 1px solid var(--border-subtle); }
+    .border-r { border-right: 1px solid var(--border-subtle); }
+    .border-l-4 { border-left-width: 4px; border-left-style: solid; }
+    .border-dashed { border-style: dashed; }
+    .border-\[\#1f1f23\] { border-color: #1f1f23; }
+    .border-zinc-900 { border-color: #18181b; }
+    .border-zinc-800 { border-color: #27272a; }
+    .border-zinc-800\/80 { border-color: rgba(39, 39, 42, .8); }
+    .border-zinc-800\/90 { border-color: rgba(39, 39, 42, .9); }
+    .border-zinc-700 { border-color: #3f3f46; }
+    .border-vinotinto-800\/40 { border-color: rgba(159, 18, 57, .4); }
+    .border-vinotinto-800\/50 { border-color: rgba(159, 18, 57, .5); }
+    .border-vinotinto-800\/60 { border-color: rgba(159, 18, 57, .6); }
+    .border-vinotinto-700\/40 { border-color: rgba(190, 18, 60, .4); }
+    .border-vinotinto-700\/50 { border-color: rgba(190, 18, 60, .5); }
+    .border-vinotinto-700\/60 { border-color: rgba(190, 18, 60, .6); }
+    .border-vinotinto-700\/70 { border-color: rgba(190, 18, 60, .7); }
+    .border-vinotinto-600\/40 { border-color: rgba(225, 29, 72, .4); }
+    .border-vinotinto-600\/50 { border-color: rgba(225, 29, 72, .5); }
+    .border-emerald-700\/50 { border-color: rgba(4, 120, 87, .5); }
+    .border-emerald-500 { border-color: var(--emerald-500); }
+    .border-emerald-500\/20 { border-color: rgba(16, 185, 129, .2); }
+    .border-emerald-500\/25 { border-color: rgba(16, 185, 129, .25); }
+    .border-emerald-500\/30 { border-color: rgba(16, 185, 129, .3); }
+    .border-amber-500 { border-color: var(--amber-500); }
+    .border-amber-500\/20 { border-color: rgba(245, 158, 11, .2); }
+    .border-amber-500\/25 { border-color: rgba(245, 158, 11, .25); }
+    .border-amber-500\/30 { border-color: rgba(245, 158, 11, .3); }
+    .border-rose-500 { border-color: var(--vino-500); }
+    .border-rose-500\/30 { border-color: rgba(244, 63, 94, .3); }
+    .rounded-md { border-radius: .375rem; }
+    .rounded-lg { border-radius: .5rem; }
+    .rounded-xl { border-radius: .75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+    .divide-y > * + * { border-top: 1px solid #1f1f23; }
+    .ring-1 { box-shadow: 0 0 0 1px rgba(190, 18, 60, .35); }
+
+    .shadow-sm { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, .4); }
+    .shadow-md { box-shadow: 0 4px 10px -1px rgba(0, 0, 0, .6); }
+    .shadow-lg { box-shadow: 0 10px 20px -3px rgba(0, 0, 0, .7); }
+    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, .85); }
+    .backdrop-blur-xs { backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    .backdrop-blur-md { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+    .blur-\[120px\] { filter: blur(120px); }
+    .object-cover { object-fit: cover; }
+    .object-contain { object-fit: contain; }
+    .opacity-0 { opacity: 0; }
+    .transition { transition: all .16s ease; }
+    .duration-200 { transition-duration: 200ms; }
+    .duration-300 { transition-duration: 300ms; }
+    .-translate-x-full { transform: translateX(-100%); }
+    .-translate-x-1\/2 { transform: translateX(-50%); }
+    .-translate-y-1\/2 { transform: translateY(-50%); }
+    .-top-40 { top: -10rem; }
+    .left-1\/2 { left: 50%; }
+    .top-1\/2 { top: 50%; }
+    .w-\[500px\] { width: 500px; }
+    .h-\[300px\] { height: 300px; }
+    .border-collapse { border-collapse: collapse; }
+    .focus\:outline-none:focus { outline: none; }
+    .focus\:ring-2:focus { box-shadow: 0 0 0 2px var(--vino-700); border-color: var(--vino-700); }
+
+    .hover\:bg-zinc-900:hover { background-color: #18181b; }
+    .hover\:bg-zinc-900\/60:hover { background-color: rgba(24, 24, 27, .6); }
+    .hover\:bg-zinc-950\/60:hover { background-color: rgba(9, 9, 11, .6); }
+    .hover\:bg-zinc-950\/70:hover { background-color: rgba(9, 9, 11, .7); }
+    .hover\:bg-zinc-800:hover { background-color: #27272a; }
+    .hover\:bg-zinc-200:hover { background-color: #e4e4e7; }
+    .hover\:bg-vinotinto-950:hover { background-color: var(--vino-950); }
+    .hover\:bg-vinotinto-950\/20:hover { background-color: rgba(76, 5, 25, .2); }
+    .hover\:bg-vinotinto-900:hover { background-color: var(--vino-900); }
+    .hover\:bg-vinotinto-700:hover { background-color: var(--vino-700); }
+    .hover\:bg-vinotinto-700\/70:hover { background-color: rgba(190, 18, 60, .7); }
+    .hover\:bg-emerald-500:hover { background-color: var(--emerald-500); }
+    .hover\:bg-rose-950:hover { background-color: #4c0519; }
+    .hover\:bg-rose-950\/60:hover { background-color: rgba(76, 5, 25, .6); }
+    .hover\:from-vinotinto-800:hover { --tw-gradient-from: #9f1239; }
+    .hover\:to-vinotinto-600:hover { --tw-gradient-to: #e11d48; }
+    .hover\:text-white:hover { color: #ffffff; }
+    .hover\:text-zinc-300:hover { color: #d4d4d8; }
+    .hover\:text-rose-300:hover { color: var(--rose-300); }
+    .hover\:text-rose-400:hover { color: var(--rose-400); }
+    .hover\:border-vinotinto-800:hover { border-color: var(--vino-800); }
+    .hover\:border-vinotinto-800\/60:hover { border-color: rgba(159, 18, 57, .6); }
+    .hover\:border-vinotinto-600:hover { border-color: var(--vino-600); }
+    .hover\:border-rose-800:hover { border-color: #9f1239; }
+    .group:hover .group-hover\:opacity-100 { opacity: 1; }
+    .group:hover .group-hover\:scale-105 { transform: scale(1.05); }
+
+    @media (min-width: 640px) {
+      .sm\:mx-auto { margin-left: auto; margin-right: auto; }
+      .sm\:w-full { width: 100%; }
+      .sm\:max-w-md { max-width: 28rem; }
+      .sm\:px-0 { padding-left: 0; padding-right: 0; }
+      .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .sm\:px-8 { padding-left: 2rem; padding-right: 2rem; }
+      .sm\:px-10 { padding-left: 2.5rem; padding-right: 2.5rem; }
+      .sm\:text-sm { font-size: .875rem; }
+      .sm\:text-base { font-size: 1rem; }
+      .sm\:text-lg { font-size: 1.125rem; }
+      .sm\:block { display: block; }
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:items-center { align-items: center; }
+      .sm\:flex-none { flex: none; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 768px) {
+      .md\:inline { display: inline; }
+      .md\:flex-row { flex-direction: row; }
+      .md\:items-center { align-items: center; }
+    }
+    @media (min-width: 1024px) {
+      .lg\:hidden { display: none !important; }
+      .lg\:flex-row { flex-direction: row; }
+      .lg\:static { position: static; }
+      .lg\:inset-auto { inset: auto; }
+      .lg\:translate-x-0 { transform: translateX(0); }
+      .lg\:px-8 { padding-left: 2rem; padding-right: 2rem; }
+      .lg\:p-8 { padding: 2rem; }
+      .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .lg\:col-span-2 { grid-column: span 2 / span 2; }
+    }
+  </style>
+</head>
+<body class="bg-black text-zinc-100 antialiased">
+
+  <!-- Contenedor Global de Notificaciones Toast -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- VISTA 1: PANTALLA DE INICIO DE SESIÓN -->
+  <div id="login-view" class="min-h-screen flex flex-col justify-center py-10 px-4 sm:px-6 lg:px-8 bg-black relative overflow-hidden">
+    <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[500px] h-[300px] bg-vinotinto-900/20 blur-[120px] rounded-full pointer-events-none"></div>
+
+    <div class="sm:mx-auto sm:w-full sm:max-w-md text-center relative z-10">
+      <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-vinotinto-800 to-vinotinto-950 border border-vinotinto-700/50 text-rose-200 shadow-2xl mb-4 overflow-hidden">
+        <img src="./logo/logo.png" alt="Logo El Rincón Digital" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+        <svg class="hidden w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>
+      </div>
+      <h1 class="text-3xl font-extrabold text-white tracking-tight">El Rincón Digital</h1>
+      <p class="mt-1.5 text-sm text-zinc-400">Streetwear, Gorras & Gestión Inteligente de Ventas</p>
+    </div>
+
+    <div class="mt-8 sm:mx-auto sm:w-full sm:max-w-md relative z-10">
+      <div class="bg-[#0a0a0a] py-8 px-6 shadow-2xl rounded-2xl sm:px-10 border border-[#1f1f23]">
+        <form id="login-form" autocomplete="on" class="space-y-4">
+          <div>
+            <label for="login-email" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Correo electrónico</label>
+            <div class="relative">
+              <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-zinc-500">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </div>
+              <input id="login-email" name="username" type="email" autocomplete="username" required placeholder="Ingresa tu correo electrónico"
+                class="block w-full pl-10 pr-3 py-2.5 bg-black border border-zinc-800 rounded-xl text-white placeholder-zinc-600 focus:outline-none focus:ring-2 sm:text-sm transition" />
+            </div>
+          </div>
+
+          <div>
+            <label for="login-password" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Contraseña</label>
+            <div class="relative">
+              <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-zinc-500">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </div>
+              <input id="login-password" name="password" type="password" autocomplete="current-password" required placeholder="••••••••••••"
+                class="block w-full pl-10 pr-10 py-2.5 bg-black border border-zinc-800 rounded-xl text-white placeholder-zinc-600 focus:outline-none focus:ring-2 sm:text-sm transition" />
+              <button type="button" id="toggle-login-pass" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-zinc-500 hover:text-zinc-300 cursor-pointer">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-1">
+            <label class="inline-flex items-center gap-2 text-xs text-zinc-300 cursor-pointer">
+              <input id="save-password-device" type="checkbox" class="rounded bg-black border-zinc-700" />
+              <span>Guardar contraseña en este dispositivo</span>
+            </label>
+            <button type="button" id="btn-clear-device-pass" class="text-[11px] text-rose-400 hover:text-rose-300 cursor-pointer">
+              Borrar guardada aquí
+            </button>
+          </div>
+          <p class="text-[11px] text-zinc-500">Solo se guarda en este navegador/dispositivo; no se comparte con otros equipos.</p>
+
+          <button type="submit"
+            class="w-full flex justify-center items-center gap-2 py-2.5 px-4 border border-vinotinto-700/60 rounded-xl shadow-lg text-sm font-semibold text-white bg-gradient-to-r from-vinotinto-900 to-vinotinto-700 hover:from-vinotinto-800 hover:to-vinotinto-600 focus:outline-none focus:ring-2 transition cursor-pointer mt-2">
+            <span>Ingresar a El Rincón Digital</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- VISTA 2: APLICACIÓN PRINCIPAL -->
+  <div id="app-view" class="hidden min-h-screen flex flex-col lg:flex-row bg-black">
+    <div id="sidebar-overlay" class="fixed inset-0 bg-black/80 backdrop-blur-xs z-30 hidden lg:hidden"></div>
+
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-[#0a0a0a] border-r border-[#1f1f23] text-zinc-100 transform -translate-x-full lg:translate-x-0 lg:static lg:inset-auto transition duration-200 flex flex-col shrink-0">
+      <div class="h-16 flex items-center justify-between px-5 border-b border-[#1f1f23]">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-vinotinto-800 to-vinotinto-950 border border-vinotinto-700/50 flex items-center justify-center shadow-md text-rose-200 overflow-hidden">
+            <img src="./logo/logo.png" alt="Logo" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+            <svg class="hidden w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>
+          </div>
+          <div>
+            <span class="font-bold text-sm tracking-tight block leading-none text-white">El Rincón Digital</span>
+            <span class="text-[11px] text-rose-400 font-medium">Gorras & Streetwear</span>
+          </div>
+        </div>
+        <button id="close-sidebar-btn" class="lg:hidden text-zinc-400 hover:text-white p-1">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-3.5 mx-3 mt-4 rounded-xl bg-black border border-zinc-800/90">
+        <div class="flex items-center gap-3">
+          <div id="sidebar-avatar" class="w-10 h-10 rounded-full bg-vinotinto-950 border border-vinotinto-700/50 text-rose-200 flex items-center justify-center font-bold text-xs shrink-0">YT</div>
+          <div class="min-w-0 flex-1">
+            <p id="sidebar-user-name" class="text-sm font-semibold text-white truncate">Usuario</p>
+            <span id="sidebar-user-role-badge" class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold mt-0.5">Rol</span>
+          </div>
+        </div>
+      </div>
+
+      <nav id="sidebar-nav" class="flex-1 px-3 py-5 space-y-1.5 overflow-y-auto"></nav>
+
+      <div class="p-3.5 border-t border-[#1f1f23] space-y-2">
+        <div id="sync-status-pill" class="flex items-center justify-center gap-1.5 py-1 text-[11px] text-zinc-500">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+          <span>Conectando Nube 24/7...</span>
+        </div>
+        <button id="btn-simulate-expiration" type="button"
+          class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-medium bg-amber-500/10 text-amber-300 border border-amber-500/25 hover:bg-vinotinto-950 transition cursor-pointer">
+          <span>Simular paso de +24h</span>
+        </button>
+
+        <button id="btn-logout" type="button"
+          class="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold bg-zinc-900 border border-zinc-800 text-zinc-300 hover:bg-vinotinto-900 hover:border-vinotinto-700 hover:text-white transition cursor-pointer">
+          <span>Cerrar Sesión</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0 overflow-hidden bg-black">
+      <header class="h-16 bg-[#0a0a0a]/90 backdrop-blur-md border-b border-[#1f1f23] px-4 sm:px-8 flex items-center justify-between sticky top-0 z-20">
+        <div class="flex items-center gap-3">
+          <button id="open-sidebar-btn" class="lg:hidden p-2 rounded-xl text-zinc-400 hover:bg-zinc-900 hover:text-white">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          </button>
+          <div>
+            <h2 id="header-page-title" class="text-base sm:text-lg font-bold text-white leading-tight">Panel General</h2>
+            <p id="header-current-date" class="text-[11px] text-zinc-500 hidden sm:block capitalize"></p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="flex items-center gap-2.5 bg-black border border-zinc-800 px-3 py-1.5 rounded-xl">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span class="text-xs text-zinc-500 hidden md:inline">Usuario:</span>
+            <span id="header-user-name" class="text-xs font-bold text-white">Nombre</span>
+            <span id="header-role-pill" class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-vinotinto-950 text-rose-300 border border-vinotinto-800/60">Rol</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
+        <!-- SECCIÓN 1: DASHBOARD -->
+        <section id="section-dashboard" class="space-y-6 view-animate">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-[#0a0a0a] p-5 rounded-2xl border border-[#1f1f23] flex items-start justify-between">
+              <div>
+                <p class="text-[11px] font-semibold text-zinc-500 uppercase tracking-wider">Prendas y Gorras Disp.</p>
+                <h3 id="kpi-available-units" class="text-2xl font-extrabold text-white mt-1">0</h3>
+                <p id="kpi-available-models" class="text-xs text-emerald-400 font-medium mt-1">0 modelos en stock</p>
+              </div>
+            </div>
+
+            <div class="bg-[#0a0a0a] p-5 rounded-2xl border border-[#1f1f23] flex items-start justify-between">
+              <div>
+                <p class="text-[11px] font-semibold text-zinc-500 uppercase tracking-wider">Apartados Activos</p>
+                <h3 id="kpi-reserved-count" class="text-2xl font-extrabold text-white mt-1">0</h3>
+                <p id="kpi-reserved-units" class="text-xs text-amber-400 font-medium mt-1">0 unidades reservadas</p>
+              </div>
+            </div>
+
+            <div class="bg-[#0a0a0a] p-5 rounded-2xl border border-[#1f1f23] flex items-start justify-between">
+              <div>
+                <p class="text-[11px] font-semibold text-zinc-500 uppercase tracking-wider">Por Confirmar Hoy</p>
+                <h3 id="kpi-pending-today" class="text-2xl font-extrabold text-white mt-1">0</h3>
+                <p class="text-xs text-rose-400 font-medium mt-1">Ventana de 24h activa</p>
+              </div>
+            </div>
+
+            <div class="bg-[#0a0a0a] p-5 rounded-2xl border border-[#1f1f23] flex items-start justify-between">
+              <div>
+                <p class="text-[11px] font-semibold text-zinc-500 uppercase tracking-wider">Ventas Completadas</p>
+                <h3 id="kpi-sales-total" class="text-2xl font-extrabold text-white mt-1">$0.00</h3>
+                <p id="kpi-sales-count" class="text-xs text-zinc-400 font-medium mt-1">0 operaciones cerradas</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Notificaciones en Tiempo Real (Reservas, Ventas y Nuevos Productos) -->
+          <div class="bg-[#0a0a0a] rounded-2xl border border-[#1f1f23] overflow-hidden">
+            <div class="px-6 py-4 border-b border-[#1f1f23] flex items-center justify-between bg-zinc-950/60">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <h3 class="font-bold text-white text-sm sm:text-base">Notificaciones en Tiempo Real (Reservas, Ventas y Nuevos Productos)</h3>
+              </div>
+              <span class="text-[11px] text-zinc-500">Solo lectura en otros dispositivos</span>
+            </div>
+            <div id="live-activity-feed" class="divide-y divide-[#1f1f23]"></div>
+          </div>
+
+          <div class="bg-[#0a0a0a] rounded-2xl border border-[#1f1f23] overflow-hidden">
+            <div class="px-6 py-4 border-b border-[#1f1f23] flex flex-wrap items-center justify-between gap-2 bg-zinc-950/60">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse"></span>
+                <h3 class="font-bold text-white text-sm sm:text-base">Apartados Programados y Confirmaciones (Ventana 24h)</h3>
+              </div>
+              <button onclick="switchTab('calendar')" class="text-xs font-semibold text-rose-400 hover:text-rose-300 flex items-center gap-1 cursor-pointer">
+                <span>Abrir Calendario Completo →</span>
+              </button>
+            </div>
+            <div id="dashboard-reservations-list" class="divide-y divide-[#1f1f23]"></div>
+          </div>
+        </section>
+
+        <!-- SECCIÓN 2: INVENTARIO -->
+        <section id="section-inventory" class="hidden space-y-6 view-animate">
+          <div class="bg-[#0a0a0a] p-4 sm:p-5 rounded-2xl border border-[#1f1f23] flex flex-col lg:flex-row gap-4 justify-between items-stretch lg:items-center">
+            <div class="flex flex-col sm:flex-row gap-3 flex-1">
+              <div class="relative flex-1 max-w-md">
+                <svg class="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input id="inventory-search" type="text" placeholder="Buscar gorra, franela, hoodie, talla..."
+                  class="w-full pl-10 pr-4 py-2 text-sm bg-black border border-zinc-800 rounded-xl text-white placeholder-zinc-600 focus:outline-none focus:ring-2" />
+              </div>
+              <select id="inventory-category-filter"
+                class="px-3.5 py-2 text-sm bg-black border border-zinc-800 rounded-xl text-zinc-200 focus:outline-none focus:ring-2">
+                <option value="ALL">Todas las categorías</option>
+              </select>
+            </div>
+
+            <div id="admin-inventory-actions" class="hidden flex flex-wrap items-center gap-2.5">
+              <button onclick="openCategoryModal()"
+                class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2.5 bg-zinc-900 hover:bg-zinc-800 text-zinc-200 text-sm font-semibold rounded-xl border border-zinc-700 transition cursor-pointer">
+                <span>Categorías</span>
+              </button>
+
+              <button onclick="openProductModal()"
+                class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2.5 bg-gradient-to-r from-vinotinto-900 to-vinotinto-700 hover:from-vinotinto-800 hover:to-vinotinto-600 text-white text-sm font-semibold rounded-xl border border-vinotinto-600/40 shadow-sm transition cursor-pointer">
+                <span>Agregar Artículo</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="seller-inventory-banner" class="hidden bg-vinotinto-950/35 border border-vinotinto-800/40 rounded-xl px-4 py-3 flex items-center gap-3 text-xs text-rose-200">
+            <span>Modo <strong>Vendedor</strong>: Visualizas únicamente los artículos con unidades disponibles para venta inmediata o apartado.</span>
+          </div>
+
+          <div id="inventory-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </section>
+
+        <!-- SECCIÓN 3: CALENDARIO -->
+        <section id="section-calendar" class="hidden space-y-6 view-animate">
+          <div class="bg-[#0a0a0a] p-5 rounded-2xl border border-[#1f1f23] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h3 class="text-base font-bold text-white">Calendario de Apartados (Ventana de 3 Días)</h3>
+              <p class="text-xs text-zinc-400 mt-0.5">Programa ventas hasta con 3 días de adelanto. Al llegar el día, confirma en 24h o el stock vuelve solo.</p>
+            </div>
+            <button onclick="openReserveModal()"
+              class="flex items-center justify-center gap-2 px-4 py-2.5 bg-gradient-to-r from-vinotinto-900 to-vinotinto-700 hover:from-vinotinto-800 hover:to-vinotinto-600 text-white text-sm font-semibold rounded-xl border border-vinotinto-600/40 transition cursor-pointer shrink-0">
+              <span>+ Apartar / Programar Venta</span>
+            </button>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-zinc-500 mb-3">Agenda Habilitada (Hoy + Próximos 3 Días)</h4>
+            <div id="calendar-days-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+          </div>
+
+          <div class="bg-[#0a0a0a] rounded-2xl border border-[#1f1f23] overflow-hidden">
+            <div class="px-6 py-4 border-b border-[#1f1f23] flex flex-wrap items-center justify-between gap-3">
+              <h3 class="font-bold text-white text-sm">Control de Apartados y Confirmaciones</h3>
+              <div class="flex flex-wrap gap-1.5" id="reservation-status-filters">
+                <button data-filter="ALL" class="res-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-vinotinto-800 text-white cursor-pointer">Todos</button>
+                <button data-filter="ACTIVE" class="res-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-zinc-900 text-zinc-400 hover:text-white cursor-pointer">Activos / Pendientes</button>
+                <button data-filter="CONFIRMED" class="res-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-zinc-900 text-zinc-400 hover:text-white cursor-pointer">Vendidos</button>
+                <button data-filter="EXPIRED_OR_CANCELLED" class="res-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-zinc-900 text-zinc-400 hover:text-white cursor-pointer">Vencidos / Devueltos</button>
+              </div>
+            </div>
+            <div id="reservations-table-container" class="divide-y divide-[#1f1f23]"></div>
+          </div>
+        </section>
+
+        <!-- SECCIÓN 4: VENTAS -->
+        <section id="section-sales" class="hidden space-y-6 view-animate">
+          <div class="bg-[#0a0a0a] rounded-2xl border border-[#1f1f23] overflow-hidden">
+            <div class="px-6 py-4 border-b border-[#1f1f23] flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-bold text-white text-base">Historial de Ventas Cerradas</h3>
+                <p class="text-xs text-zinc-400">Registro detallado de ventas directas y apartados confirmados</p>
+              </div>
+              <div class="bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 px-3.5 py-1.5 rounded-xl text-xs font-bold">
+                Total Facturado: <span id="sales-history-total-amount">$0.00</span>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-zinc-950 border-b border-[#1f1f23] text-[11px] font-bold text-zinc-500 uppercase tracking-wider">
+                    <th class="py-3.5 px-5">Fecha y Hora</th>
+                    <th class="py-3.5 px-5">Artículo</th>
+                    <th class="py-3.5 px-5 text-center">Cant.</th>
+                    <th class="py-3.5 px-5">Total</th>
+                    <th class="py-3.5 px-5">Modalidad</th>
+                    <th class="py-3.5 px-5">Vendedor</th>
+                    <th class="py-3.5 px-5">Cliente</th>
+                  </tr>
+                </thead>
+                <tbody id="sales-history-tbody" class="divide-y divide-[#1f1f23] text-sm"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECCIÓN 5: CUENTAS (EXCLUSIVO OWNER) -->
+        <section id="section-users" class="hidden space-y-6 view-animate">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="bg-[#0a0a0a] p-6 rounded-2xl border border-[#1f1f23] h-fit">
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <div>
+                  <h3 class="font-bold text-white text-base">Crear Nueva Cuenta</h3>
+                  <p class="text-xs text-zinc-400">Asigna correo, contraseña y rol</p>
+                </div>
+                <button type="button" id="btn-export-accounts-json" class="px-2.5 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-[11px] font-semibold text-zinc-200 cursor-pointer">
+                  Exportar cuentas
+                </button>
+              </div>
+
+              <form id="create-user-form" class="space-y-4">
+                <div>
+                  <label class="block text-xs font-semibold text-zinc-300 mb-1">Nombre Completo *</label>
+                  <input id="new-user-name" type="text" required placeholder="Ej. Valentina Rojas"
+                    class="w-full px-3.5 py-2 text-sm bg-black border border-zinc-800 rounded-xl text-white placeholder-zinc-600 focus:outline-none focus:ring-2" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-zinc-300 mb-1">Correo Electrónico *</label>
+                  <input id="new-user-email" type="email" required placeholder="valentina@rincondigital.com"
+                    class="w-full px-3.5 py-2 text-sm bg-black border border-zinc-800 rounded-xl text-white placeholder-zinc-600 focus:outline-none focus:ring-2" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-zinc-300 mb-1">Contraseña de Acceso *</label>
+                  <input id="new-user-password" type="text" required placeholder="Ej. Ropa2026$"
+                    class="w-full px-3.5 py-2 text-sm bg-black border border-zinc-800 rounded-xl text-white placeholder-zinc-600 focus:outline-none focus:ring-2" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-zinc-300 mb-1">Rol en la Plataforma *</label>
+                  <select id="new-user-role" required
+                    class="w-full px-3.5 py-2 text-sm bg-black border border-zinc-800 rounded-xl text-white focus:outline-none focus:ring-2">
+                    <option value="Vendedor">Vendedor (Solo ve stock disponible y vende/aparta)</option>
+                    <option value="Admin">Admin (Agrega gorras/ropa, crea categorías, ajusta stock y vende)</option>
+                    <option value="Owner">Owner (Acceso total y gestión de cuentas)</option>
+                  </select>
+                </div>
+
+                <button type="submit"
+                  class="w-full py-2.5 px-4 bg-gradient-to-r from-vinotinto-900 to-vinotinto-700 hover:from-vinotinto-800 hover:to-vinotinto-600 text-white text-sm font-semibold rounded-xl border border-vinotinto-600/40 transition flex items-center justify-center gap-2 cursor-pointer">
+                  <span>Registrar Cuenta</span>
+                </button>
+              </form>
+            </div>
+
+            <div class="lg:col-span-2 bg-[#0a0a0a] rounded-2xl border border-[#1f1f23] overflow-hidden">
+              <div class="px-6 py-4 border-b border-[#1f1f23] flex items-center justify-between">
+                <div>
+                  <h3 class="font-bold text-white text-base">Cuentas Registradas</h3>
+                  <p class="text-xs text-zinc-400">Credenciales activas para acceder a El Rincón Digital</p>
+                </div>
+                <span id="users-count-badge" class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300 text-xs font-bold">0 cuentas</span>
+              </div>
+              <div id="users-list-container" class="divide-y divide-[#1f1f23]"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL CATEGORÍAS -->
+  <div id="category-modal" class="fixed inset-0 bg-black/80 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-[#0a0a0a] rounded-2xl max-w-md w-full shadow-2xl border border-zinc-800 overflow-hidden view-animate">
+      <div class="px-6 py-4 border-b border-[#1f1f23] flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-white text-base">Gestionar Categorías</h3>
+          <p class="text-xs text-zinc-400">Crea nuevas líneas de gorras, ropa o accesorios</p>
+        </div>
+        <button onclick="closeModal('category-modal')" class="text-zinc-400 hover:text-white p-1 cursor-pointer">✕</button>
+      </div>
+      <div class="p-6 space-y-5">
+        <form id="create-category-form" class="flex gap-2">
+          <input id="new-category-name" type="text" required placeholder="Ej. Gorras New Era, Bermudas, Chaquetas..."
+            class="flex-1 px-3.5 py-2 text-sm bg-black border border-zinc-800 rounded-xl text-white placeholder-zinc-600 focus:outline-none focus:ring-2" />
+          <button type="submit" class="px-4 py-2 bg-vinotinto-800 hover:bg-vinotinto-700 text-white text-xs font-bold rounded-xl transition cursor-pointer shrink-0">+ Crear</button>
+        </form>
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-2">Categorías Activas</p>
+          <div id="categories-list-container" class="max-h-60 overflow-y-auto divide-y divide-[#1f1f23] border border-[#1f1f23] rounded-xl bg-black"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PRODUCTO -->
+  <div id="product-modal" class="fixed inset-0 bg-black/80 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-[#0a0a0a] rounded-2xl max-w-md w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-zinc-800 view-animate">
+      <div class="px-6 py-4 border-b border-[#1f1f23] flex items-center justify-between sticky top-0 bg-[#0a0a0a] z-10">
+        <h3 id="product-modal-title" class="font-bold text-white text-base">Agregar Gorra o Prenda</h3>
+        <button onclick="closeModal('product-modal')" class="text-zinc-400 hover:text-white p-1 cursor-pointer">✕</button>
+      </div>
+      <form id="product-form" class="p-6 space-y-4">
+        <input type="hidden" id="prod-id" />
+        <input type="hidden" id="prod-image-data" />
+
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="block text-xs font-semibold text-zinc-300">Foto del Modelo (carpeta ./imagenes/)</label>
+            <span class="text-[11px] text-zinc-500">JPG, PNG o WebP</span>
+          </div>
+          <input id="prod-image-file" type="file" accept="image/*" class="hidden" />
+          <div id="prod-image-preview-wrapper" class="hidden relative rounded-xl overflow-hidden border border-zinc-800 bg-black group">
+            <img id="prod-image-preview" src="" alt="Vista previa del artículo" class="w-full h-44 object-cover" />
+            <div class="px-3 py-2 bg-zinc-950/90 border-t border-zinc-800/80 flex items-center justify-between">
+              <span class="text-[11px] text-emerald-400 font-semibold">✓ Foto optimizada lista</span>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="document.getElementById('prod-image-file').click()" class="text-[11px] font-semibold text-rose-400 hover:text-rose-300 cursor-pointer">Cambiar</button>
+                <span class="text-zinc-700">•</span>
+                <button type="button" onclick="clearProductImage()" class="text-[11px] font-semibold text-zinc-400 hover:text-rose-400 cursor-pointer">Quitar</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="prod-image-dropzone" onclick="document.getElementById('prod-image-file').click()"
+            class="rounded-xl border border-dashed border-zinc-700 hover:border-vinotinto-600 bg-black hover:bg-vinotinto-950/20 p-4 text-center transition cursor-pointer">
+            <p class="text-xs font-semibold text-zinc-200">Subir foto real del modelo</p>
+            <p class="text-[11px] text-zinc-500 mt-0.5">Toca aquí para elegir desde galería o cámara</p>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 mb-1">Nombre del Artículo *</label>
+          <input id="prod-name" type="text" required placeholder="Ej. Gorra Snapback Vinotinto Logo 3D"
+            class="w-full px-3.5 py-2 text-sm bg-black border border-zinc-800 rounded-xl text-white placeholder-zinc-600 focus:outline-none focus:ring-2" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="block text-xs font-semibold text-zinc-300">Categoría *</label>
+              <button type="button" onclick="openCategoryModal()" class="text-[11px] font-semibold text-rose-400 hover:text-rose-300 cursor-pointer">+ Nueva</button>
+            </div>
+            <select id="prod-category" required class="w-full px-3 py-2 text-sm bg-black border border-zinc-800 rounded-xl text-white focus:outline-none focus:ring-2"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1">Precio USD ($) *</label>
+            <input id="prod-price" type="number" step="0.01" min="0.01" required placeholder="35.00"
+              class="w-full px-3.5 py-2 text-sm bg-black border border-zinc-800 rounded-xl text-white placeholder-zinc-600 focus:outline-none focus:ring-2" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1">Talla / Detalle *</label>
+            <input id="prod-details" type="text" required placeholder="Ej. Ajustable / Talla L"
+              class="w-full px-3.5 py-2 text-sm bg-black border border-zinc-800 rounded-xl text-white placeholder-zinc-600 focus:outline-none focus:ring-2" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1">Stock Disponible *</label>
+            <input id="prod-stock" type="number" min="0" required placeholder="12"
+              class="w-full px-3.5 py-2 text-sm bg-black border border-zinc-800 rounded-xl text-white placeholder-zinc-600 focus:outline-none focus:ring-2" />
+          </div>
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2.5">
+          <button type="button" onclick="closeModal('product-modal')" class="px-4 py-2 text-xs font-semibold text-zinc-300 bg-zinc-900 hover:bg-zinc-800 rounded-xl transition cursor-pointer">Cancelar</button>
+          <button type="submit" class="px-5 py-2 text-xs font-semibold text-white bg-vinotinto-800 hover:bg-vinotinto-700 rounded-xl transition cursor-pointer">Guardar Artículo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL VENTA DIRECTA -->
+  <div id="direct-sale-modal" class="fixed inset-0 bg-black/80 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-[#0a0a0a] rounded-2xl max-w-md w-full shadow-2xl border border-zinc-800 overflow-hidden view-animate">
+      <div class="px-6 py-4 border-b border-[#1f1f23] flex items-center justify-between bg-emerald-950/20">
+        <h3 class="font-bold text-white text-base">Registrar Venta Directa</h3>
+        <button onclick="closeModal('direct-sale-modal')" class="text-zinc-400 hover:text-white p-1 cursor-pointer">✕</button>
+      </div>
+      <form id="direct-sale-form" class="p-6 space-y-4">
+        <input type="hidden" id="sale-prod-id" />
+        <div class="p-3.5 rounded-xl bg-black border border-zinc-800 flex items-center gap-3.5">
+          <div id="sale-prod-thumb-box" class="w-16 h-16 rounded-xl bg-zinc-900 border border-zinc-800 overflow-hidden shrink-0 flex items-center justify-center text-zinc-600">
+            <img id="sale-prod-thumb" src="" alt="Modelo" class="w-full h-full object-cover hidden" />
+            <span id="sale-prod-thumb-placeholder" class="text-[10px]">Foto</span>
+          </div>
+          <div class="min-w-0 flex-1">
+            <p class="text-[11px] text-zinc-500 uppercase font-semibold">Artículo seleccionado</p>
+            <p id="sale-prod-name" class="font-bold text-white text-sm mt-0.5 truncate">-</p>
+            <div class="flex items-center justify-between mt-2 text-xs">
+              <span class="text-zinc-400">Precio: <strong id="sale-prod-price" class="text-white">$0</strong></span>
+              <span class="text-emerald-400 font-semibold">Disponible: <strong id="sale-prod-avail">0</strong> uds.</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 mb-1">Cantidad a Vender *</label>
+          <input id="sale-qty" type="number" min="1" value="1" required class="w-full px-3.5 py-2 text-sm bg-black border border-zinc-800 rounded-xl text-white focus:outline-none focus:ring-2" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 mb-1">Nombre del Cliente (Opcional)</label>
+          <input id="sale-customer" type="text" placeholder="Ej. Miguel Ángel" class="w-full px-3.5 py-2 text-sm bg-black border border-zinc-800 rounded-xl text-white placeholder-zinc-600 focus:outline-none focus:ring-2" />
+        </div>
+
+        <div class="p-3 rounded-xl bg-emerald-950/30 border border-emerald-500/25 flex items-center justify-between">
+          <span class="text-xs font-semibold text-emerald-300">Total a Cobrar:</span>
+          <span id="sale-total-preview" class="text-lg font-extrabold text-emerald-400">$0.00</span>
+        </div>
+
+        <div class="pt-1 flex justify-end gap-2.5">
+          <button type="button" onclick="closeModal('direct-sale-modal')" class="px-4 py-2 text-xs font-semibold text-zinc-300 bg-zinc-900 hover:bg-zinc-800 rounded-xl transition cursor-pointer">Cancelar</button>
+          <button type="submit" class="px-5 py-2 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-500 rounded-xl transition cursor-pointer">Confirmar Venta Ahora</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL APARTADO -->
+  <div id="reserve-modal" class="fixed inset-0 bg-black/80 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-[#0a0a0a] rounded-2xl max-w-md w-full shadow-2xl border border-zinc-800 overflow-hidden view-animate">
+      <div class="px-6 py-4 border-b border-[#1f1f23] flex items-center justify-between bg-vinotinto-950/30">
+        <h3 class="font-bold text-white text-base">Programar Apartado de Venta</h3>
+        <button onclick="closeModal('reserve-modal')" class="text-zinc-400 hover:text-white p-1 cursor-pointer">✕</button>
+      </div>
+      <form id="reserve-form" class="p-6 space-y-4">
+        <div class="flex items-center gap-3 p-3 rounded-xl bg-black border border-zinc-800">
+          <div class="w-14 h-14 rounded-xl bg-zinc-900 border border-zinc-800 overflow-hidden shrink-0 flex items-center justify-center text-zinc-600">
+            <img id="res-prod-thumb" src="" alt="Modelo" class="w-full h-full object-cover hidden" />
+            <span id="res-prod-thumb-placeholder" class="text-[10px]">Foto</span>
+          </div>
+          <div class="min-w-0 flex-1">
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1">Gorra o Prenda Disponible *</label>
+            <select id="res-prod-select" required class="w-full px-3 py-1.5 text-xs bg-zinc-950 border border-zinc-800 rounded-lg text-white focus:outline-none focus:ring-2"></select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1">Cantidad *</label>
+            <input id="res-qty" type="number" min="1" value="1" required class="w-full px-3.5 py-2 text-sm bg-black border border-zinc-800 rounded-xl text-white focus:outline-none focus:ring-2" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1">Fecha (Máx. +3 días) *</label>
+            <input id="res-date" type="date" required class="w-full px-3.5 py-2 text-sm bg-black border border-zinc-800 rounded-xl text-white focus:outline-none focus:ring-2" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 mb-1">Cliente / Referencia (Opcional)</label>
+          <input id="res-customer" type="text" placeholder="Ej. Andrés Pérez - Entrega en tienda" class="w-full px-3.5 py-2 text-sm bg-black border border-zinc-800 rounded-xl text-white placeholder-zinc-600 focus:outline-none focus:ring-2" />
+        </div>
+
+        <div class="pt-1 flex justify-end gap-2.5">
+          <button type="button" onclick="closeModal('reserve-modal')" class="px-4 py-2 text-xs font-semibold text-zinc-300 bg-zinc-900 hover:bg-zinc-800 rounded-xl transition cursor-pointer">Cancelar</button>
+          <button type="submit" class="px-5 py-2 text-xs font-semibold text-white bg-vinotinto-800 hover:bg-vinotinto-700 rounded-xl transition cursor-pointer">Confirmar Apartado</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL LIGHTBOX -->
+  <div id="image-lightbox-modal" onclick="closeModal('image-lightbox-modal')" class="fixed inset-0 bg-black/90 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4 cursor-pointer">
+    <div onclick="event.stopPropagation()" class="bg-[#0a0a0a] rounded-2xl max-w-lg w-full overflow-hidden border border-zinc-800 shadow-2xl view-animate cursor-default">
+      <div class="px-5 py-3.5 border-b border-[#1f1f23] flex items-center justify-between">
+        <div class="min-w-0 pr-3">
+          <h4 id="lightbox-title" class="font-bold text-white text-sm truncate">Modelo</h4>
+          <p id="lightbox-subtitle" class="text-xs text-zinc-400 truncate"></p>
+        </div>
+        <button onclick="closeModal('image-lightbox-modal')" class="text-zinc-400 hover:text-white p-1 cursor-pointer">✕</button>
+      </div>
+      <div class="bg-black flex items-center justify-center">
+        <img id="lightbox-img" src="" alt="Vista ampliada del modelo" class="w-full max-h-[72vh] object-contain" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyA-UDhRoNco5PS8ESgzAQtM6ZjZ0htSg0c",
+        authDomain: "el-rinco-digital.firebaseapp.com",
+        projectId: "el-rinco-digital",
+        storageBucket: "el-rinco-digital.firebasestorage.app",
+        messagingSenderId: "855005323955",
+        appId: "1:855005323955:web:e8a53dc211014a08a506c6"
+      };
+
+      const CACHE_KEY = 'rd_v3_cache';
+      // Clave exclusiva de ESTE dispositivo (no sincroniza contraseñas a otros dispositivos)
+      const DEVICE_PASS_KEY = 'rd_device_saved_credential';
+      const DEVICE_ID_KEY = 'rd_device_unique_id';
+      const appId = 'el-rincon-digital-v3';
+
+      function getDeviceId() {
+        let id = localStorage.getItem(DEVICE_ID_KEY);
+        if (!id) {
+          id = 'dev-' + Math.random().toString(36).slice(2, 10);
+          localStorage.setItem(DEVICE_ID_KEY, id);
+        }
+        return id;
+      }
+      const DEVICE_ID = getDeviceId();
+
+      let db = null;
+      let firebaseReady = false;
+      let currentAuthUser = null;
+      let fsOps = null;
+      let seenActivityIds = new Set();
+      let initialActivityLoaded = false;
+
+      const OWNER_ACCOUNT = {
+        id: 'usr-owner-ysrrael',
+        name: 'Ysrrael Teresen',
+        email: 'ysrraelteresen2006@gmail.com',
+        password: 'Vinotinto.$2026',
+        role: 'Owner'
+      };
+
+      const DEFAULT_CATEGORIES = [
+        { id: 'cat-gorras-urb', name: 'Gorras Urbanas' },
+        { id: 'cat-snapback', name: 'Snapback / Trucker' },
+        { id: 'cat-franelas', name: 'Franela / Oversize' },
+        { id: 'cat-hoodies', name: 'Hoodies / Sudaderas' },
+        { id: 'cat-conjuntos', name: 'Conjuntos / Pantalones' }
+      ];
+
+      const DEFAULT_PRODUCTS = [
+        { id: 'prod-cap-1', name: 'Gorra Snapback Negra Ed. Limitada', category: 'Snapback / Trucker', details: 'Ajustable • Visera Plana', price: 32.00, availableStock: 10, image: './imagenes/snapback-negra.png' },
+        { id: 'prod-cap-2', name: 'Gorra Trucker Vinotinto Classic', category: 'Snapback / Trucker', details: 'Malla Transpirable • Talla Única', price: 28.00, availableStock: 14, image: './imagenes/trucker-vinotinto.png' },
+        { id: 'prod-tee-1', name: 'Franela Oversize Negra Heavyweight', category: 'Franela / Oversize', details: '240gsm • Tallas S, M, L, XL', price: 35.00, availableStock: 15, image: './imagenes/franela-oversize.png' }
+      ];
+
+      function loadCachedState() {
+        try {
+          const raw = localStorage.getItem(CACHE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch {
+          return null;
+        }
+      }
+
+      function persistLocalCache() {
+        try {
+          localStorage.setItem(CACHE_KEY, JSON.stringify({
+            users: state.users,
+            categories: state.categories,
+            products: state.products,
+            reservations: state.reservations,
+            sales: state.sales,
+            activities: state.activities
+          }));
+        } catch (e) {
+          console.warn('Error guardando caché local:', e);
+        }
+      }
+
+      const cached = loadCachedState();
+      const initialUsers = Array.isArray(cached?.users) && cached.users.length ? cached.users : [OWNER_ACCOUNT];
+      if (!initialUsers.some(u => u.email?.toLowerCase() === OWNER_ACCOUNT.email.toLowerCase())) {
+        initialUsers.unshift(OWNER_ACCOUNT);
+      }
+
+      const state = {
+        currentUser: null,
+        users: initialUsers,
+        categories: Array.isArray(cached?.categories) && cached.categories.length ? cached.categories : [...DEFAULT_CATEGORIES],
+        products: Array.isArray(cached?.products) && cached.products.length ? cached.products : [...DEFAULT_PRODUCTS],
+        reservations: Array.isArray(cached?.reservations) ? cached.reservations : [],
+        sales: Array.isArray(cached?.sales) ? cached.sales : [],
+        activities: Array.isArray(cached?.activities) ? cached.activities : [],
+        activeTab: 'dashboard',
+        categoryFilter: 'ALL',
+        searchQuery: '',
+        reservationFilter: 'ALL'
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      function getTodayISO(offsetDays = 0) {
+        const d = new Date();
+        d.setHours(0, 0, 0, 0);
+        d.setDate(d.getDate() + offsetDays);
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      function escapeHTML(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      window.showToast = function(title, message, type = 'info') {
+        const container = $('toast-container');
+        const borders = {
+          success: 'border-emerald-500',
+          error: 'border-rose-500',
+          warning: 'border-amber-500',
+          info: 'border-vinotinto-600'
+        };
+        const toast = document.createElement('div');
+        toast.className = `pointer-events-auto p-3.5 rounded-xl shadow-2xl bg-[#0a0a0a] border border-zinc-800 border-l-4 flex items-start gap-3 toast-enter ${borders[type] || borders.info}`;
+        toast.innerHTML = `
+          <div class="flex-1 min-w-0">
+            <p class="text-xs font-bold text-white">${escapeHTML(title)}</p>
+            <p class="text-xs text-zinc-400 mt-0.5 leading-relaxed">${escapeHTML(message)}</p>
+          </div>
+        `;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateX(20px)';
+          toast.style.transition = 'all .18s ease';
+          setTimeout(() => toast.remove(), 200);
+        }, 4200);
+      };
+
+      // Registrar actividad y notificar (RESERVA, VENTA, NUEVO PRODUCTO)
+      async function publishActivity(kind, title, detail) {
+        const item = {
+          id: 'act-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          kind,
+          title,
+          detail,
+          actor: state.currentUser?.name || 'Sistema',
+          deviceId: DEVICE_ID,
+          timestamp: Date.now()
+        };
+        seenActivityIds.add(item.id);
+        state.activities = [item, ...state.activities].slice(0, 40);
+        persistLocalCache();
+        renderLiveActivityFeed();
+
+        if (firebaseReady && currentAuthUser && fsOps) {
+          await writeCloudDoc(CLOUD_COLLECTIONS.activities, item.id, item);
+        }
+      }
+
+      function renderLiveActivityFeed() {
+        const feed = $('live-activity-feed');
+        if (!feed) return;
+        const list = state.activities.slice(0, 8);
+        if (!list.length) {
+          feed.innerHTML = `<div class="p-6 text-center text-xs text-zinc-500">Aún no hay movimientos recientes. Al reservar, vender o agregar un producto aparecerá aquí en tiempo real.</div>`;
+          return;
+        }
+        const badgeMap = {
+          SALE: '<span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold">VENTA</span>',
+          RESERVE: '<span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[10px] font-bold">RESERVA</span>',
+          PRODUCT: '<span class="px-2 py-0.5 rounded bg-vinotinto-950 text-rose-300 border border-vinotinto-700/50 text-[10px] font-bold">NUEVO PRODUCTO</span>'
+        };
+        feed.innerHTML = list.map(a => {
+          const timeStr = new Date(a.timestamp).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+          return `
+            <div class="px-6 py-3 flex items-center justify-between gap-3 hover:bg-zinc-950/60">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  ${badgeMap[a.kind] || ''}
+                  <p class="text-xs font-bold text-white truncate">${escapeHTML(a.title)}</p>
+                </div>
+                <p class="text-xs text-zinc-400 mt-0.5 truncate">${escapeHTML(a.detail)}</p>
+              </div>
+              <span class="text-[11px] text-zinc-500 shrink-0">${timeStr}</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // --- COMPRESIÓN DE IMÁGENES ---
+      const supportsWebP = (() => {
+        try {
+          const c = document.createElement('canvas');
+          return c.toDataURL('image/webp').startsWith('data:image/webp');
+        } catch {
+          return false;
+        }
+      })();
+
+      function compressImageFile(file, maxDimension = 480, quality = 0.75) {
+        return new Promise((resolve, reject) => {
+          if (!file || !file.type.startsWith('image/')) {
+            reject(new Error('Selecciona una imagen válida.'));
+            return;
+          }
+          const objectUrl = URL.createObjectURL(file);
+          const img = new Image();
+          img.onload = () => {
+            try {
+              let width = img.width;
+              let height = img.height;
+              if (width > maxDimension || height > maxDimension) {
+                if (width > height) {
+                  height = Math.round((height * maxDimension) / width);
+                  width = maxDimension;
+                } else {
+                  width = Math.round((width * maxDimension) / height);
+                  height = maxDimension;
+                }
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = width;
+              canvas.height = height;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, width, height);
+              const mime = supportsWebP ? 'image/webp' : 'image/jpeg';
+              resolve(canvas.toDataURL(mime, quality));
+            } catch {
+              reject(new Error('No se pudo procesar la imagen.'));
+            } finally {
+              URL.revokeObjectURL(objectUrl);
+            }
+          };
+          img.onerror = () => {
+            URL.revokeObjectURL(objectUrl);
+            reject(new Error('Error cargando imagen.'));
+          };
+          img.src = objectUrl;
+        });
+      }
+
+      function setProductModalImagePreview(dataUrl) {
+        $('prod-image-data').value = dataUrl || '';
+        if (dataUrl) {
+          $('prod-image-preview').src = dataUrl;
+          $('prod-image-preview-wrapper').classList.remove('hidden');
+          $('prod-image-dropzone').classList.add('hidden');
+        } else {
+          $('prod-image-preview').src = '';
+          $('prod-image-preview-wrapper').classList.add('hidden');
+          $('prod-image-dropzone').classList.remove('hidden');
+        }
+      }
+
+      window.clearProductImage = function() {
+        $('prod-image-file').value = '';
+        setProductModalImagePreview('');
+      };
+
+      $('prod-image-file').addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          const compressed = await compressImageFile(file, 480, 0.75);
+          setProductModalImagePreview(compressed);
+        } catch (err) {
+          showToast('Error con la foto', err.message, 'error');
+        }
+      });
+
+      window.openImageLightbox = function(productId) {
+        const prod = state.products.find(p => p.id === productId);
+        if (!prod || !prod.image) return;
+        $('lightbox-title').textContent = prod.name;
+        $('lightbox-subtitle').textContent = `${prod.category} • $${Number(prod.price).toFixed(2)}`;
+        $('lightbox-img').src = prod.image;
+        $('image-lightbox-modal').classList.remove('hidden');
+      };
+
+      // --- FIREBASE TIEMPO REAL ---
+      const CLOUD_COLLECTIONS = {
+        users: 'rd_v3_users',
+        categories: 'rd_v3_categories',
+        products: 'rd_v3_products',
+        reservations: 'rd_v3_reservations',
+        sales: 'rd_v3_sales',
+        activities: 'rd_v3_activities'
+      };
+      const cloudSnapshotsReady = new Set();
+      let cloudFullySynced = false;
+      let cloudErrorShown = false;
+
+      function setSyncStatus(label, tone = 'muted') {
+        const pill = $('sync-status-pill');
+        if (!pill) return;
+        const tones = {
+          success: ['bg-emerald-400 animate-pulse', 'text-emerald-400'],
+          warning: ['bg-amber-400', 'text-amber-400'],
+          error: ['bg-rose-400', 'text-rose-400'],
+          muted: ['bg-zinc-500 animate-pulse', 'text-zinc-400']
+        };
+        const [dot, text] = tones[tone] || tones.muted;
+        pill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${dot}"></span><span class="${text}">${escapeHTML(label)}</span>`;
+      }
+
+      function reportCloudError(action, err) {
+        console.error(`[El Rincón Digital] ${action}:`, err);
+        setSyncStatus('Error de sincronización', 'error');
+        if (!cloudErrorShown) {
+          cloudErrorShown = true;
+          showToast('Problema con la nube', `${action}. Revisa tu conexión y los permisos de Firestore.`, 'error');
+        }
+      }
+
+      function cloudDoc(collectionName, id) {
+        return fsOps.doc(db, 'artifacts', appId, 'public', 'data', collectionName, String(id));
+      }
+
+      async function writeCloudDoc(collectionName, id, data) {
+        if (!firebaseReady || !currentAuthUser || !fsOps) {
+          throw new Error('La conexión con Firebase todavía no está lista.');
+        }
+        try {
+          await fsOps.setDoc(cloudDoc(collectionName, id), data);
+          return true;
+        } catch (err) {
+          reportCloudError('No se pudo guardar la información', err);
+          throw err;
+        }
+      }
+
+      async function deleteCloudDoc(collectionName, id) {
+        if (!firebaseReady || !currentAuthUser || !fsOps) {
+          throw new Error('La conexión con Firebase todavía no está lista.');
+        }
+        try {
+          await fsOps.deleteDoc(cloudDoc(collectionName, id));
+          return true;
+        } catch (err) {
+          reportCloudError('No se pudo eliminar la información', err);
+          throw err;
+        }
+      }
+
+      async function initCloudSyncDeferred() {
+        try {
+          setSyncStatus('Conectando con Firebase...', 'muted');
+          const [appMod, authMod, fsMod] = await Promise.all([
+            import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js'),
+            import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js'),
+            import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js')
+          ]);
+
+          const app = appMod.getApps().length ? appMod.getApp() : appMod.initializeApp(firebaseConfig);
+          db = fsMod.getFirestore(app);
+          const auth = authMod.getAuth(app);
+          fsOps = fsMod;
+
+          if (!auth.currentUser) await authMod.signInAnonymously(auth);
+          currentAuthUser = auth.currentUser;
+          if (!currentAuthUser) throw new Error('Firebase no devolvió una sesión autenticada.');
+
+          firebaseReady = true;
+          await seedInitialFirestoreData();
+          setupRealtimeListeners();
+          setSyncStatus('Esperando datos de la nube...', 'muted');
+        } catch (err) {
+          firebaseReady = false;
+          cloudFullySynced = false;
+          console.warn('Error Firebase:', err);
+          reportCloudError('No se pudo iniciar la conexión con Firebase', err);
+        }
+      }
+
+      async function seedInitialFirestoreData() {
+        if (!firebaseReady || !currentAuthUser || !fsOps) return;
+        const { collection, getDocs } = fsOps;
+        const seedMap = {
+          [CLOUD_COLLECTIONS.users]: state.users.length ? state.users : [OWNER_ACCOUNT],
+          [CLOUD_COLLECTIONS.categories]: state.categories.length ? state.categories : DEFAULT_CATEGORIES,
+          [CLOUD_COLLECTIONS.products]: state.products.length ? state.products : DEFAULT_PRODUCTS,
+          [CLOUD_COLLECTIONS.reservations]: state.reservations,
+          [CLOUD_COLLECTIONS.sales]: state.sales,
+          [CLOUD_COLLECTIONS.activities]: state.activities
+        };
+
+        // Migra el caché local solamente cuando la colección remota está vacía.
+        // Nunca sobrescribe documentos que ya existan en Firestore.
+        for (const [collectionName, records] of Object.entries(seedMap)) {
+          const snap = await getDocs(collection(db, 'artifacts', appId, 'public', 'data', collectionName));
+          if (snap.empty && Array.isArray(records) && records.length) {
+            for (const record of records) {
+              if (record?.id) await fsOps.setDoc(cloudDoc(collectionName, record.id), record);
+            }
+          }
+        }
+      }
+
+      function markCloudSnapshot(collectionKey, snap) {
+        if (snap.metadata && snap.metadata.fromCache === false) {
+          cloudSnapshotsReady.add(collectionKey);
+        }
+        cloudFullySynced = Object.keys(CLOUD_COLLECTIONS).every(key => cloudSnapshotsReady.has(key));
+        if (cloudFullySynced) {
+          cloudErrorShown = false;
+          setSyncStatus('Nube conectada · Sincronización activa', 'success');
+        } else if (navigator.onLine) {
+          setSyncStatus(`Sincronizando nube (${cloudSnapshotsReady.size}/6)...`, 'muted');
+        } else {
+          setSyncStatus('Sin conexión · Datos no sincronizados', 'warning');
+        }
+      }
+
+      function setupRealtimeListeners() {
+        if (!firebaseReady || !currentAuthUser || !fsOps) return;
+        const { collection, onSnapshot } = fsOps;
+        const watch = (key, callback) => {
+          const collectionName = CLOUD_COLLECTIONS[key];
+          onSnapshot(
+            collection(db, 'artifacts', appId, 'public', 'data', collectionName),
+            { includeMetadataChanges: true },
+            (snap) => {
+              callback(snap);
+              markCloudSnapshot(key, snap);
+            },
+            (err) => reportCloudError(`Falló la lectura de ${collectionName}`, err)
+          );
+        };
+
+        watch('users', (snap) => {
+          state.users = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          persistLocalCache();
+          if (state.currentUser && state.activeTab === 'users') renderUsersManagement();
+        });
+
+        watch('categories', (snap) => {
+          state.categories = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          persistLocalCache();
+          if (state.currentUser) renderCategoriesUI();
+        });
+
+        watch('products', (snap) => {
+          state.products = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          persistLocalCache();
+          if (state.currentUser) renderActiveView();
+        });
+
+        watch('reservations', (snap) => {
+          state.reservations = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          persistLocalCache();
+          if (cloudFullySynced) checkExpiredReservations();
+          if (state.currentUser) renderActiveView();
+        });
+
+        watch('sales', (snap) => {
+          state.sales = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          persistLocalCache();
+          if (state.currentUser) renderActiveView();
+        });
+
+        watch('activities', (snap) => {
+          const items = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => b.timestamp - a.timestamp);
+          state.activities = items.slice(0, 40);
+          persistLocalCache();
+          renderLiveActivityFeed();
+
+          if (!initialActivityLoaded) {
+            items.forEach(i => seenActivityIds.add(i.id));
+            initialActivityLoaded = true;
+            return;
+          }
+
+          for (const item of items) {
+            if (!seenActivityIds.has(item.id)) {
+              seenActivityIds.add(item.id);
+              if (item.deviceId !== DEVICE_ID && state.currentUser) {
+                const toastType = item.kind === 'SALE' ? 'success' : item.kind === 'RESERVE' ? 'warning' : 'info';
+                showToast(item.title, item.detail, toastType);
+              }
+            }
+          }
+        });
+      }
+
+      window.addEventListener('online', () => {
+        if (cloudFullySynced) setSyncStatus('Nube conectada · Sincronización activa', 'success');
+        else setSyncStatus('Reconectando con la nube...', 'muted');
+      });
+      window.addEventListener('offline', () => setSyncStatus('Sin conexión · Datos no sincronizados', 'warning'));
+
+      async function saveCategory(catObj) {
+        const idx = state.categories.findIndex(c => c.id === catObj.id);
+        if (idx >= 0) state.categories[idx] = catObj;
+        else state.categories.push(catObj);
+        persistLocalCache();
+        renderCategoriesUI();
+        if (firebaseReady && currentAuthUser && fsOps) {
+          await writeCloudDoc(CLOUD_COLLECTIONS.categories, catObj.id, catObj);
+        }
+      }
+
+      async function removeCategory(catId) {
+        state.categories = state.categories.filter(c => c.id !== catId);
+        persistLocalCache();
+        renderCategoriesUI();
+        if (firebaseReady && currentAuthUser && fsOps) {
+          await deleteCloudDoc(CLOUD_COLLECTIONS.categories, catId);
+        }
+      }
+
+      async function saveProduct(product, isNew = false) {
+        const idx = state.products.findIndex(p => p.id === product.id);
+        if (idx >= 0) state.products[idx] = product;
+        else state.products.push(product);
+        persistLocalCache();
+        renderActiveView();
+        if (firebaseReady && currentAuthUser && fsOps) {
+          await writeCloudDoc(CLOUD_COLLECTIONS.products, product.id, product);
+        }
+        if (isNew) {
+          await publishActivity(
+            'PRODUCT',
+            `Nuevo producto: ${product.name}`,
+            `${product.availableStock} uds. en ${product.category} ($${Number(product.price).toFixed(2)}) por ${state.currentUser?.name || 'Admin'}`
+          );
+        }
+      }
+
+      async function saveReservation(res) {
+        const idx = state.reservations.findIndex(r => r.id === res.id);
+        if (idx >= 0) state.reservations[idx] = res;
+        else state.reservations.push(res);
+        persistLocalCache();
+        renderActiveView();
+        if (firebaseReady && currentAuthUser && fsOps) {
+          await writeCloudDoc(CLOUD_COLLECTIONS.reservations, res.id, res);
+        }
+      }
+
+      async function saveSale(sale) {
+        state.sales.push(sale);
+        persistLocalCache();
+        renderActiveView();
+        if (firebaseReady && currentAuthUser && fsOps) {
+          await writeCloudDoc(CLOUD_COLLECTIONS.sales, sale.id, sale);
+        }
+      }
+
+      async function saveUser(userObj) {
+        state.users.push(userObj);
+        persistLocalCache();
+        if (state.activeTab === 'users') renderUsersManagement();
+        if (firebaseReady && currentAuthUser && fsOps) {
+          await writeCloudDoc(CLOUD_COLLECTIONS.users, userObj.id, userObj);
+        }
+      }
+
+      async function removeUser(userId) {
+        state.users = state.users.filter(u => u.id !== userId);
+        persistLocalCache();
+        if (state.activeTab === 'users') renderUsersManagement();
+        if (firebaseReady && currentAuthUser && fsOps) {
+          await deleteCloudDoc(CLOUD_COLLECTIONS.users, userId);
+        }
+      }
+
+      // --- GUARDAR CONTRASEÑA EXCLUSIVAMENTE EN ESTE DISPOSITIVO ---
+      function loadSavedCredentialForThisDevice() {
+        try {
+          const raw = localStorage.getItem(DEVICE_PASS_KEY);
+          if (!raw) return;
+          const cred = JSON.parse(raw);
+          if (cred?.email && cred?.password) {
+            $('login-email').value = cred.email;
+            $('login-password').value = cred.password;
+            $('save-password-device').checked = true;
+          }
+        } catch {}
+      }
+
+      $('btn-clear-device-pass').addEventListener('click', () => {
+        localStorage.removeItem(DEVICE_PASS_KEY);
+        $('save-password-device').checked = false;
+        $('login-password').value = '';
+        showToast('Contraseña borrada', 'Se eliminó la contraseña guardada solo en este dispositivo.', 'info');
+      });
+
+      // --- VENCIMIENTO 24H ---
+      let isCheckingExpirations = false;
+      async function checkExpiredReservations() {
+        if (isCheckingExpirations) return;
+        isCheckingExpirations = true;
+        try {
+          const now = Date.now();
+          const expiredList = state.reservations.filter(r => r.status === 'ACTIVE' && now >= r.expiresAt);
+          for (const res of expiredList) {
+            await saveReservation({ ...res, status: 'EXPIRED', expiredAt: now });
+            const product = state.products.find(p => p.id === res.productId);
+            if (product) {
+              await saveProduct({ ...product, availableStock: Number(product.availableStock) + Number(res.quantity) });
+            }
+          }
+        } finally {
+          isCheckingExpirations = false;
+        }
+      }
+
+      function formatCountdown(ms) {
+        if (ms <= 0) return '00:00:00';
+        const totalSec = Math.floor(ms / 1000);
+        const hrs = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+        const mins = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+        const secs = String(totalSec % 60).padStart(2, '0');
+        return `${hrs}h ${mins}m ${secs}s`;
+      }
+
+      function updateLiveCountdowns() {
+        if (!state.currentUser) return;
+        const now = Date.now();
+        document.querySelectorAll('[data-expires-at]').forEach(el => {
+          el.textContent = formatCountdown(Number(el.getAttribute('data-expires-at')) - now);
+        });
+      }
+
+      setInterval(() => {
+        checkExpiredReservations();
+        updateLiveCountdowns();
+      }, 1000);
+
+      $('btn-simulate-expiration').addEventListener('click', async () => {
+        const activeList = state.reservations.filter(r => r.status === 'ACTIVE');
+        if (!activeList.length) {
+          showToast('Sin apartados activos', 'No hay apartados pendientes para simular +24h.', 'info');
+          return;
+        }
+        const target = [...activeList].sort((a, b) => a.expiresAt - b.expiresAt)[0];
+        target.expiresAt = Date.now() - 1000;
+        await saveReservation(target);
+        await checkExpiredReservations();
+      });
+
+      // --- LOGIN ---
+      $('toggle-login-pass').addEventListener('click', () => {
+        const passInput = $('login-password');
+        passInput.type = passInput.type === 'password' ? 'text' : 'password';
+      });
+
+      $('login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!cloudFullySynced) {
+          showToast('Nube todavía no lista', 'Espera a que aparezca “Nube conectada · Sincronización activa” antes de iniciar sesión. Así evitamos trabajar con datos solamente locales.', 'warning');
+          return;
+        }
+        const email = $('login-email').value.trim().toLowerCase();
+        const password = $('login-password').value;
+
+        const foundUser = state.users.find(u => u.email.toLowerCase() === email);
+        if (!foundUser || foundUser.password !== password) {
+          showToast('Credenciales inválidas', 'Verifica tu correo y contraseña.', 'error');
+          return;
+        }
+
+        // Guardar únicamente en el almacenamiento local de ESTE dispositivo
+        if ($('save-password-device').checked) {
+          localStorage.setItem(DEVICE_PASS_KEY, JSON.stringify({ email: foundUser.email, password }));
+        } else {
+          localStorage.removeItem(DEVICE_PASS_KEY);
+        }
+
+        state.currentUser = foundUser;
+        $('login-view').classList.add('hidden');
+        $('app-view').classList.remove('hidden');
+
+        setupRoleUI();
+        switchTab('dashboard');
+        showToast(`Bienvenido, ${foundUser.name}`, `Sesión iniciada como ${foundUser.role}.`, 'success');
+      });
+
+      $('btn-logout').addEventListener('click', () => {
+        state.currentUser = null;
+        $('app-view').classList.add('hidden');
+        $('login-view').classList.remove('hidden');
+        loadSavedCredentialForThisDevice();
+      });
+
+      function setupRoleUI() {
+        const user = state.currentUser;
+        if (!user) return;
+        const initials = user.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+        $('sidebar-avatar').textContent = initials;
+        $('sidebar-user-name').textContent = user.name;
+        $('header-user-name').textContent = user.name;
+        $('sidebar-user-role-badge').textContent = user.role;
+        $('header-role-pill').textContent = user.role;
+        $('header-current-date').textContent = new Date().toLocaleDateString('es-ES', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+        const navItems = [
+          { id: 'dashboard', label: 'Panel General', roles: ['Owner', 'Admin', 'Vendedor'] },
+          { id: 'inventory', label: user.role === 'Vendedor' ? 'Catálogo Disponible' : 'Gorras y Ropa (Stock)', roles: ['Owner', 'Admin', 'Vendedor'] },
+          { id: 'calendar', label: 'Calendario de Ventas', roles: ['Owner', 'Admin', 'Vendedor'] },
+          { id: 'sales', label: 'Historial de Ventas', roles: ['Owner', 'Admin', 'Vendedor'] },
+          { id: 'users', label: 'Cuentas y Roles', roles: ['Owner'] }
+        ];
+
+        $('sidebar-nav').innerHTML = navItems
+          .filter(item => item.roles.includes(user.role))
+          .map(item => `
+            <button onclick="switchTab('${item.id}')" data-nav-id="${item.id}"
+              class="nav-item-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-400 hover:bg-zinc-900 hover:text-white transition cursor-pointer">
+              <span>${item.label}</span>
+            </button>
+          `).join('');
+
+        const canEditStock = user.role === 'Owner' || user.role === 'Admin';
+        $('admin-inventory-actions').classList.toggle('hidden', !canEditStock);
+        $('seller-inventory-banner').classList.toggle('hidden', canEditStock);
+      }
+
+      window.switchTab = function(tabId) {
+        if (!state.currentUser) return;
+        if (tabId === 'users' && state.currentUser.role !== 'Owner') {
+          showToast('Acceso denegado', 'Solo el Owner puede administrar cuentas.', 'error');
+          return;
+        }
+        state.activeTab = tabId;
+        ['dashboard', 'inventory', 'calendar', 'sales', 'users'].forEach(sec => $(`section-${sec}`).classList.add('hidden'));
+        $(`section-${tabId}`).classList.remove('hidden');
+
+        document.querySelectorAll('.nav-item-btn').forEach(btn => {
+          const isCurrent = btn.getAttribute('data-nav-id') === tabId;
+          btn.className = isCurrent
+            ? 'nav-item-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-vinotinto-900 to-vinotinto-800 text-white border border-vinotinto-700/50 transition cursor-pointer'
+            : 'nav-item-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-400 hover:bg-zinc-900 hover:text-white transition cursor-pointer';
+        });
+
+        const titles = {
+          dashboard: 'Panel General',
+          inventory: state.currentUser.role === 'Vendedor' ? 'Catálogo Disponible' : 'Inventario de Gorras y Ropa',
+          calendar: 'Calendario de Ventas y Apartados',
+          sales: 'Historial de Ventas',
+          users: 'Gestión de Cuentas y Roles'
+        };
+        $('header-page-title').textContent = titles[tabId] || 'El Rincón Digital';
+        closeMobileSidebar();
+        renderActiveView();
+      };
+
+      function renderActiveView() {
+        if (!state.currentUser) return;
+        if (state.activeTab === 'dashboard') renderDashboard();
+        if (state.activeTab === 'inventory') { renderCategoriesUI(); renderInventory(); }
+        if (state.activeTab === 'calendar') renderCalendarAndReservations();
+        if (state.activeTab === 'sales') renderSalesHistory();
+        if (state.activeTab === 'users' && state.currentUser.role === 'Owner') renderUsersManagement();
+      }
+
+      function getAllCategoryNames() {
+        return [...new Set([...state.categories.map(c => c.name), ...state.products.map(p => p.category)])];
+      }
+
+      function renderCategoriesUI() {
+        const allNames = getAllCategoryNames();
+        const catFilter = $('inventory-category-filter');
+        if (catFilter) {
+          const prev = state.categoryFilter;
+          catFilter.innerHTML = `<option value="ALL">Todas las categorías</option>` +
+            allNames.map(name => `<option value="${escapeHTML(name)}" ${name === prev ? 'selected' : ''}>${escapeHTML(name)}</option>`).join('');
+        }
+        const prodCatSelect = $('prod-category');
+        if (prodCatSelect) {
+          const currentSelected = prodCatSelect.value;
+          prodCatSelect.innerHTML = allNames.map(name =>
+            `<option value="${escapeHTML(name)}" ${name === currentSelected ? 'selected' : ''}>${escapeHTML(name)}</option>`
+          ).join('');
+        }
+        const listContainer = $('categories-list-container');
+        if (listContainer) {
+          listContainer.innerHTML = state.categories.map(cat => {
+            const count = state.products.filter(p => p.category === cat.name).length;
+            return `
+              <div class="px-4 py-2.5 flex items-center justify-between gap-2 hover:bg-zinc-900/60">
+                <div>
+                  <span class="text-xs font-bold text-white block">${escapeHTML(cat.name)}</span>
+                  <span class="text-[11px] text-zinc-500">${count} artículos asociados</span>
+                </div>
+                <button type="button" data-del-cat-id="${escapeHTML(cat.id)}" data-del-cat-name="${escapeHTML(cat.name)}"
+                  class="px-2.5 py-1 rounded-lg bg-zinc-900 hover:bg-rose-950 text-zinc-400 hover:text-rose-400 border border-zinc-800 text-[11px] font-semibold transition cursor-pointer">
+                  Eliminar
+                </button>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      $('categories-list-container').addEventListener('click', async (e) => {
+        const btn = e.target.closest('[data-del-cat-id]');
+        if (!btn || state.currentUser?.role === 'Vendedor') return;
+        const catId = btn.getAttribute('data-del-cat-id');
+        const catName = btn.getAttribute('data-del-cat-name');
+        if (state.products.some(p => p.category === catName)) {
+          showToast('Categoría en uso', `No puedes eliminar "${catName}" porque tiene productos asignados.`, 'error');
+          return;
+        }
+        await removeCategory(catId);
+      });
+
+      window.openCategoryModal = function() {
+        if (state.currentUser?.role === 'Vendedor') return;
+        renderCategoriesUI();
+        $('category-modal').classList.remove('hidden');
+      };
+
+      $('create-category-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = $('new-category-name').value.trim();
+        if (!name) return;
+        if (getAllCategoryNames().some(c => c.toLowerCase() === name.toLowerCase())) {
+          showToast('Categoría existente', `"${name}" ya existe.`, 'warning');
+          return;
+        }
+        await saveCategory({ id: 'cat-' + Date.now(), name });
+        $('new-category-name').value = '';
+        $('prod-category').value = name;
+        showToast('Categoría Creada', `Se agregó "${name}".`, 'success');
+      });
+
+      function renderDashboard() {
+        const availableProducts = state.products.filter(p => Number(p.availableStock) > 0);
+        const totalAvailableUnits = availableProducts.reduce((acc, p) => acc + Number(p.availableStock), 0);
+        const activeReservations = state.reservations.filter(r => r.status === 'ACTIVE');
+        const totalReservedUnits = activeReservations.reduce((acc, r) => acc + Number(r.quantity), 0);
+        const todayStr = getTodayISO(0);
+        const pendingToday = activeReservations.filter(r => r.scheduledDate <= todayStr);
+        const visibleSales = state.currentUser.role === 'Vendedor'
+          ? state.sales.filter(s => s.sellerName === state.currentUser.name)
+          : state.sales;
+        const totalSalesAmount = visibleSales.reduce((acc, s) => acc + Number(s.totalAmount), 0);
+
+        $('kpi-available-units').textContent = totalAvailableUnits;
+        $('kpi-available-models').textContent = `${availableProducts.length} modelos con stock`;
+        $('kpi-reserved-count').textContent = activeReservations.length;
+        $('kpi-reserved-units').textContent = `${totalReservedUnits} piezas apartadas`;
+        $('kpi-pending-today').textContent = pendingToday.length;
+        $('kpi-sales-total').textContent = `$${totalSalesAmount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        $('kpi-sales-count').textContent = `${visibleSales.length} ventas`;
+
+        renderLiveActivityFeed();
+
+        const listContainer = $('dashboard-reservations-list');
+        if (!activeReservations.length) {
+          listContainer.innerHTML = `<div class="p-8 text-center text-zinc-500 text-xs">No hay apartados activos pendientes de confirmación.</div>`;
+        } else {
+          listContainer.innerHTML = [...activeReservations].sort((a, b) => a.scheduledDate.localeCompare(b.scheduledDate)).map(renderReservationRowHTML).join('');
+        }
+      }
+
+      function renderInventory() {
+        const isSeller = state.currentUser.role === 'Vendedor';
+        let filtered = state.products;
+        if (isSeller) filtered = filtered.filter(p => Number(p.availableStock) > 0);
+        if (state.categoryFilter !== 'ALL') filtered = filtered.filter(p => p.category === state.categoryFilter);
+        if (state.searchQuery.trim() !== '') {
+          const q = state.searchQuery.toLowerCase();
+          filtered = filtered.filter(p => p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q));
+        }
+
+        const grid = $('inventory-grid');
+        if (!filtered.length) {
+          grid.innerHTML = `<div class="col-span-full bg-[#0a0a0a] rounded-2xl border border-[#1f1f23] p-10 text-center text-xs text-zinc-400">No se encontraron gorras o prendas.</div>`;
+          return;
+        }
+
+        const reservedMap = Object.create(null);
+        for (const r of state.reservations) {
+          if (r.status === 'ACTIVE') reservedMap[r.productId] = (reservedMap[r.productId] || 0) + Number(r.quantity);
+        }
+
+        grid.innerHTML = filtered.map(prod => {
+          const avail = Number(prod.availableStock);
+          const reservedUnits = reservedMap[prod.id] || 0;
+          const totalPhysical = avail + reservedUnits;
+          const safeName = escapeHTML(prod.name);
+          const safeCat = escapeHTML(prod.category);
+
+          const stockBadge = avail > 3
+            ? `<span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold">${avail} disponibles</span>`
+            : avail > 0
+              ? `<span class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold">¡Últimas ${avail}!</span>`
+              : `<span class="px-2.5 py-1 rounded-lg bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-bold">Agotado (0)</span>`;
+
+          const imageHeaderHTML = prod.image
+            ? `
+              <div onclick="openImageLightbox('${prod.id}')" class="relative h-48 w-full bg-black overflow-hidden border-b border-[#1f1f23] group cursor-pointer">
+                <img src="${prod.image}" alt="${safeName}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                <div class="absolute top-3 left-3 right-3 flex items-start justify-between gap-2">
+                  <span class="px-2.5 py-1 rounded-lg bg-black/75 border border-vinotinto-700/50 text-rose-300 text-[11px] font-bold">${safeCat}</span>
+                  ${stockBadge}
+                </div>
+              </div>
+            `
+            : `
+              <div class="relative h-40 w-full bg-gradient-to-br from-zinc-950 via-[#120408] to-black border-b border-[#1f1f23] flex flex-col items-center justify-center p-4">
+                <div class="absolute top-3 left-3 right-3 flex items-start justify-between gap-2">
+                  <span class="px-2.5 py-1 rounded-lg bg-vinotinto-950/70 border border-vinotinto-800/40 text-rose-300 text-[11px] font-bold">${safeCat}</span>
+                  ${stockBadge}
+                </div>
+                <span class="text-[11px] text-zinc-600 font-medium">Sin foto del modelo</span>
+              </div>
+            `;
+
+          return `
+            <div class="bg-[#0a0a0a] rounded-2xl border border-[#1f1f23] hover:border-vinotinto-800/60 transition overflow-hidden flex flex-col justify-between">
+              <div>
+                ${imageHeaderHTML}
+                <div class="p-5 pb-0">
+                  <h4 class="font-bold text-white text-base leading-snug">${safeName}</h4>
+                  <p class="text-xs text-zinc-500 mt-1">${escapeHTML(prod.details || '')}</p>
+                  <p class="text-xl font-extrabold text-rose-400 mt-2">$${Number(prod.price).toFixed(2)}</p>
+                  ${!isSeller ? `
+                    <div class="mt-3.5 pt-3 border-t border-[#1f1f23] grid grid-cols-3 gap-2 text-center">
+                      <div class="bg-black border border-zinc-900 rounded-lg p-1.5"><span class="block text-[10px] text-zinc-500">Físico</span><span class="text-xs font-bold text-zinc-200">${totalPhysical}</span></div>
+                      <div class="bg-amber-500/5 border border-amber-500/20 rounded-lg p-1.5"><span class="block text-[10px] text-amber-400">Apartado</span><span class="text-xs font-bold text-amber-300">${reservedUnits}</span></div>
+                      <div class="bg-emerald-500/5 border border-emerald-500/20 rounded-lg p-1.5"><span class="block text-[10px] text-emerald-400">Disponible</span><span class="text-xs font-bold text-emerald-300">${avail}</span></div>
+                    </div>
+                  ` : ''}
+                </div>
+              </div>
+              <div class="p-5 pt-4">
+                <div class="pt-3 border-t border-[#1f1f23] flex flex-wrap gap-2">
+                  <button onclick="openDirectSaleModal('${prod.id}')" ${avail <= 0 ? 'disabled' : ''} class="flex-1 py-2 px-3 rounded-xl text-xs font-semibold transition cursor-pointer ${avail > 0 ? 'bg-emerald-600 hover:bg-emerald-500 text-white' : 'bg-zinc-900 text-zinc-600 cursor-not-allowed'}">Vender</button>
+                  <button onclick="openReserveModal('${prod.id}')" ${avail <= 0 ? 'disabled' : ''} class="flex-1 py-2 px-3 rounded-xl text-xs font-semibold transition cursor-pointer ${avail > 0 ? 'bg-vinotinto-950/70 hover:bg-vinotinto-900 text-rose-200 border border-vinotinto-700/50' : 'bg-zinc-900 text-zinc-600 cursor-not-allowed'}">Apartar</button>
+                  ${!isSeller ? `<button onclick="openProductModal('${prod.id}')" class="px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 text-xs font-semibold transition cursor-pointer">Editar</button>` : ''}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      $('inventory-search').addEventListener('input', (e) => { state.searchQuery = e.target.value; renderInventory(); });
+      $('inventory-category-filter').addEventListener('change', (e) => { state.categoryFilter = e.target.value; renderInventory(); });
+
+      function renderCalendarAndReservations() {
+        const dayLabels = ['Hoy (Ventana 24h)', 'Mañana (+1 día)', 'Pasado (+2 días)', 'Límite (+3 días)'];
+        $('calendar-days-grid').innerHTML = [0, 1, 2, 3].map(offset => {
+          const dateISO = getTodayISO(offset);
+          const formattedDay = new Date(`${dateISO}T12:00:00`).toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric', month: 'short' });
+          const dayReservations = state.reservations.filter(r => r.scheduledDate === dateISO && r.status === 'ACTIVE');
+          return `
+            <div class="bg-[#0a0a0a] rounded-2xl border ${offset === 0 ? 'border-vinotinto-700/70 ring-1' : 'border-[#1f1f23]'} p-4 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-[11px] font-bold uppercase ${offset === 0 ? 'text-rose-400' : 'text-zinc-500'}">${dayLabels[offset]}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${dayReservations.length > 0 ? 'bg-amber-500/15 text-amber-300' : 'bg-zinc-900 text-zinc-500'}">${dayReservations.length} apartados</span>
+                </div>
+                <p class="text-sm font-extrabold text-white capitalize mb-3">${formattedDay}</p>
+                <div class="space-y-2 max-h-44 overflow-y-auto">
+                  ${!dayReservations.length
+                    ? `<p class="text-xs text-zinc-600 italic py-3 text-center bg-black rounded-xl border border-zinc-900">Sin apartados</p>`
+                    : dayReservations.map(r => `<div class="p-2.5 rounded-xl bg-black border border-amber-500/25 text-xs"><p class="font-bold text-zinc-100 truncate">${r.quantity}x ${escapeHTML(r.productName)}</p><p class="text-[11px] text-zinc-400">Vendedor: <strong class="text-rose-300">${escapeHTML(r.sellerName)}</strong></p></div>`).join('')
+                  }
+                </div>
+              </div>
+              <button onclick="openReserveModal(null, '${dateISO}')" class="mt-3 w-full py-1.5 px-3 rounded-xl text-xs font-semibold bg-zinc-900 hover:bg-vinotinto-950 text-rose-300 border border-zinc-800 transition cursor-pointer">+ Apartar en este día</button>
+            </div>
+          `;
+        }).join('');
+
+        let filteredRes = [...state.reservations];
+        if (state.reservationFilter === 'ACTIVE') filteredRes = filteredRes.filter(r => r.status === 'ACTIVE');
+        else if (state.reservationFilter === 'CONFIRMED') filteredRes = filteredRes.filter(r => r.status === 'CONFIRMED');
+        else if (state.reservationFilter === 'EXPIRED_OR_CANCELLED') filteredRes = filteredRes.filter(r => r.status === 'EXPIRED' || r.status === 'CANCELLED');
+
+        $('reservations-table-container').innerHTML = !filteredRes.length
+          ? `<div class="p-8 text-center text-xs text-zinc-500">No hay registros.</div>`
+          : filteredRes.sort((a, b) => b.createdAt - a.createdAt).map(renderReservationRowHTML).join('');
+      }
+
+      function renderReservationRowHTML(res) {
+        const msLeft = res.expiresAt - Date.now();
+        const badgeMap = {
+          ACTIVE: `<span class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[11px] font-bold">24h: <span data-expires-at="${res.expiresAt}" class="font-mono">${formatCountdown(msLeft)}</span></span>`,
+          CONFIRMED: `<span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[11px] font-bold">Vendida</span>`,
+          EXPIRED: `<span class="px-2.5 py-1 rounded-lg bg-rose-500/15 border border-rose-500/30 text-rose-400 text-[11px] font-bold">Vencida</span>`,
+          CANCELLED: `<span class="px-2.5 py-1 rounded-lg bg-zinc-800 text-zinc-300 text-[11px] font-bold">Devuelta</span>`
+        };
+        return `
+          <div class="p-4 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-zinc-950/60">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2"><span class="font-bold text-sm text-white">${res.quantity}x ${escapeHTML(res.productName)}</span>${badgeMap[res.status] || ''}</div>
+              <div class="flex flex-wrap gap-x-4 text-xs text-zinc-400">
+                <span>Fecha: <strong class="text-zinc-200">${res.scheduledDate}</strong></span>
+                <span>Vendedor: <strong class="text-rose-400">${escapeHTML(res.sellerName)}</strong></span>
+                <span>Monto: <strong class="text-white">$${(res.unitPrice * res.quantity).toFixed(2)}</strong></span>
+              </div>
+            </div>
+            ${res.status === 'ACTIVE' ? `
+              <div class="flex items-center gap-2">
+                <button onclick="confirmReservationSale('${res.id}')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold cursor-pointer">Se vendió</button>
+                <button onclick="cancelReservation('${res.id}')" class="px-3 py-2 rounded-xl bg-zinc-900 hover:bg-rose-950/60 text-rose-300 border border-zinc-800 text-xs font-semibold cursor-pointer">No se vendió</button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      $('reservation-status-filters').addEventListener('click', (e) => {
+        const btn = e.target.closest('.res-filter-btn');
+        if (!btn) return;
+        document.querySelectorAll('.res-filter-btn').forEach(b => b.className = 'res-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-zinc-900 text-zinc-400 hover:text-white cursor-pointer');
+        btn.className = 'res-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-vinotinto-800 text-white cursor-pointer';
+        state.reservationFilter = btn.getAttribute('data-filter');
+        renderCalendarAndReservations();
+      });
+
+      function renderSalesHistory() {
+        const visibleSales = state.currentUser.role === 'Vendedor' ? state.sales.filter(s => s.sellerName === state.currentUser.name) : state.sales;
+        const sorted = [...visibleSales].sort((a, b) => b.timestamp - a.timestamp);
+        const totalSum = sorted.reduce((acc, s) => acc + Number(s.totalAmount), 0);
+        $('sales-history-total-amount').textContent = `$${totalSum.toFixed(2)}`;
+        $('sales-history-tbody').innerHTML = !sorted.length
+          ? `<tr><td colspan="7" class="py-8 text-center text-xs text-zinc-500">Sin ventas cerradas.</td></tr>`
+          : sorted.map(s => `
+              <tr class="hover:bg-zinc-950/70">
+                <td class="py-3.5 px-5 text-xs text-zinc-400">${new Date(s.timestamp).toLocaleString('es-ES', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}</td>
+                <td class="py-3.5 px-5 font-semibold text-white text-xs">${escapeHTML(s.productName)}</td>
+                <td class="py-3.5 px-5 text-center font-bold text-zinc-300 text-xs">${s.quantity}</td>
+                <td class="py-3.5 px-5 font-extrabold text-emerald-400 text-xs">$${Number(s.totalAmount).toFixed(2)}</td>
+                <td class="py-3.5 px-5 text-xs text-zinc-300">${escapeHTML(s.origin)}</td>
+                <td class="py-3.5 px-5 text-xs font-semibold text-zinc-200">${escapeHTML(s.sellerName)}</td>
+                <td class="py-3.5 px-5 text-xs text-zinc-400">${escapeHTML(s.customerName || 'Mostrador')}</td>
+              </tr>
+            `).join('');
+      }
+
+      function renderUsersManagement() {
+        $('users-count-badge').textContent = `${state.users.length} cuentas`;
+        $('users-list-container').innerHTML = state.users.map(u => {
+          const isPrimaryOwner = u.email.toLowerCase() === OWNER_ACCOUNT.email.toLowerCase();
+          return `
+            <div class="p-4 sm:px-6 flex items-center justify-between gap-4 hover:bg-zinc-950/60">
+              <div class="min-w-0">
+                <p class="text-sm font-bold text-white truncate">${escapeHTML(u.name)}</p>
+                <p class="text-xs text-zinc-400 truncate">${escapeHTML(u.email)} • <span class="text-zinc-500">Contraseña configurada</span></p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-zinc-900 border border-zinc-800 text-zinc-200">${escapeHTML(u.role)}</span>
+                ${!isPrimaryOwner ? `<button type="button" data-del-user-id="${escapeHTML(u.id)}" data-del-user-name="${escapeHTML(u.name)}" class="px-2.5 py-1 rounded-lg bg-zinc-900 hover:bg-rose-950 text-zinc-400 hover:text-rose-400 border border-zinc-800 text-xs font-semibold cursor-pointer">Eliminar</button>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      $('users-list-container').addEventListener('click', async (e) => {
+        const btn = e.target.closest('[data-del-user-id]');
+        if (!btn || state.currentUser?.role !== 'Owner') return;
+        await removeUser(btn.getAttribute('data-del-user-id'));
+        showToast('Cuenta eliminada', `Se eliminó la cuenta de ${btn.getAttribute('data-del-user-name')}.`, 'info');
+      });
+
+      $('create-user-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (state.currentUser?.role !== 'Owner') return;
+        const name = $('new-user-name').value.trim();
+        const email = $('new-user-email').value.trim().toLowerCase();
+        const password = $('new-user-password').value;
+        const role = $('new-user-role').value;
+        if (state.users.some(u => u.email.toLowerCase() === email)) {
+          showToast('Correo duplicado', 'Ya existe una cuenta con ese correo.', 'error');
+          return;
+        }
+        await saveUser({ id: 'usr-' + Date.now(), name, email, password, role, createdAt: Date.now() });
+        e.target.reset();
+        showToast('Cuenta creada', `${name} (${role}) registrada.`, 'success');
+      });
+
+      // Descargar respaldo JSON para la carpeta ./cuentas/
+      $('btn-export-accounts-json').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state.users, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'cuentas-registradas.json';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Respaldo descargado', 'Guarda cuentas-registradas.json dentro de la carpeta ./cuentas/.', 'info');
+      });
+
+      window.closeModal = function(id) { $(id).classList.add('hidden'); };
+
+      window.openProductModal = function(productId = null) {
+        if (state.currentUser?.role === 'Vendedor') return;
+        renderCategoriesUI();
+        $('prod-image-file').value = '';
+        if (productId) {
+          const prod = state.products.find(p => p.id === productId);
+          if (!prod) return;
+          $('product-modal-title').textContent = 'Editar Gorra / Prenda y Stock';
+          $('prod-id').value = prod.id;
+          $('prod-name').value = prod.name;
+          $('prod-category').value = prod.category;
+          $('prod-price').value = prod.price;
+          $('prod-details').value = prod.details || '';
+          $('prod-stock').value = prod.availableStock;
+          setProductModalImagePreview(prod.image || '');
+        } else {
+          $('product-modal-title').textContent = 'Agregar Gorra o Prenda';
+          $('product-form').reset();
+          $('prod-id').value = '';
+          setProductModalImagePreview('');
+        }
+        $('product-modal').classList.remove('hidden');
+      };
+
+      $('product-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const existingId = $('prod-id').value;
+        const isNew = !existingId;
+        const productObj = {
+          id: existingId || 'prod-' + Date.now(),
+          name: $('prod-name').value.trim(),
+          category: $('prod-category').value,
+          price: parseFloat($('prod-price').value),
+          details: $('prod-details').value.trim(),
+          availableStock: parseInt($('prod-stock').value, 10),
+          image: $('prod-image-data').value || ''
+        };
+        await saveProduct(productObj, isNew);
+        closeModal('product-modal');
+        showToast(isNew ? 'Producto agregado' : 'Stock actualizado', `${productObj.name} (${productObj.availableStock} uds.).`, 'success');
+      });
+
+      window.openDirectSaleModal = function(productId) {
+        const prod = state.products.find(p => p.id === productId);
+        if (!prod || prod.availableStock <= 0) return;
+        $('sale-prod-id').value = prod.id;
+        $('sale-prod-name').textContent = prod.name;
+        $('sale-prod-price').textContent = `$${Number(prod.price).toFixed(2)}`;
+        $('sale-prod-avail').textContent = prod.availableStock;
+
+        const thumbImg = $('sale-prod-thumb');
+        const thumbPh = $('sale-prod-thumb-placeholder');
+        if (prod.image) { thumbImg.src = prod.image; thumbImg.classList.remove('hidden'); thumbPh.classList.add('hidden'); }
+        else { thumbImg.src = ''; thumbImg.classList.add('hidden'); thumbPh.classList.remove('hidden'); }
+
+        const qtyInput = $('sale-qty');
+        qtyInput.value = 1;
+        qtyInput.max = prod.availableStock;
+        $('sale-customer').value = '';
+        $('sale-total-preview').textContent = `$${Number(prod.price).toFixed(2)}`;
+        qtyInput.oninput = () => {
+          const q = Math.max(1, Math.min(prod.availableStock, parseInt(qtyInput.value || 1, 10)));
+          $('sale-total-preview').textContent = `$${(q * prod.price).toFixed(2)}`;
+        };
+        $('direct-sale-modal').classList.remove('hidden');
+      };
+
+      $('direct-sale-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const prod = state.products.find(p => p.id === $('sale-prod-id').value);
+        if (!prod) return;
+        const qty = parseInt($('sale-qty').value, 10);
+        if (qty <= 0 || qty > prod.availableStock) {
+          showToast('Cantidad inválida', 'Supera el stock disponible.', 'error');
+          return;
+        }
+        await saveProduct({ ...prod, availableStock: prod.availableStock - qty });
+        const total = qty * prod.price;
+        await saveSale({
+          id: 'sale-' + Date.now(),
+          productId: prod.id,
+          productName: prod.name,
+          quantity: qty,
+          totalAmount: total,
+          origin: 'Venta Directa',
+          sellerName: state.currentUser.name,
+          customerName: $('sale-customer').value.trim(),
+          timestamp: Date.now()
+        });
+        await publishActivity('SALE', `Venta: ${qty}x ${prod.name}`, `Total $${total.toFixed(2)} registrada por ${state.currentUser.name}`);
+        closeModal('direct-sale-modal');
+        showToast('¡Venta registrada!', `${qty}x ${prod.name} por $${total.toFixed(2)}.`, 'success');
+      });
+
+      window.openReserveModal = function(preselectedProdId = null, preselectedDate = null) {
+        const availableProds = state.products.filter(p => Number(p.availableStock) > 0);
+        if (!availableProds.length) {
+          showToast('Sin stock disponible', 'No hay artículos disponibles para apartar.', 'warning');
+          return;
+        }
+        const select = $('res-prod-select');
+        select.innerHTML = availableProds.map(p => `<option value="${p.id}" ${p.id === preselectedProdId ? 'selected' : ''}>${escapeHTML(p.name)} (${p.availableStock} disp.)</option>`).join('');
+        const minDate = getTodayISO(0);
+        const maxDate = getTodayISO(3);
+        const dateInput = $('res-date');
+        dateInput.min = minDate;
+        dateInput.max = maxDate;
+        dateInput.value = (preselectedDate && preselectedDate >= minDate && preselectedDate <= maxDate) ? preselectedDate : getTodayISO(1);
+
+        const updateThumb = () => {
+          const chosen = state.products.find(p => p.id === select.value);
+          const thumbImg = $('res-prod-thumb');
+          const thumbPh = $('res-prod-thumb-placeholder');
+          if (chosen?.image) { thumbImg.src = chosen.image; thumbImg.classList.remove('hidden'); thumbPh.classList.add('hidden'); }
+          else { thumbImg.src = ''; thumbImg.classList.add('hidden'); thumbPh.classList.remove('hidden'); }
+        };
+        select.onchange = updateThumb;
+        $('res-qty').value = 1;
+        updateThumb();
+        $('res-customer').value = '';
+        $('reserve-modal').classList.remove('hidden');
+      };
+
+      $('reserve-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const prod = state.products.find(p => p.id === $('res-prod-select').value);
+        if (!prod) return;
+        const qty = parseInt($('res-qty').value, 10);
+        const scheduledDate = $('res-date').value;
+        if (scheduledDate < getTodayISO(0) || scheduledDate > getTodayISO(3)) {
+          showToast('Fecha inválida', 'Solo puedes apartar entre hoy y +3 días.', 'error');
+          return;
+        }
+        if (qty <= 0 || qty > prod.availableStock) {
+          showToast('Stock insuficiente', `Solo hay ${prod.availableStock} disponibles.`, 'error');
+          return;
+        }
+        await saveProduct({ ...prod, availableStock: prod.availableStock - qty });
+        const expiresAtMs = new Date(`${scheduledDate}T00:00:00`).getTime() + 24 * 60 * 60 * 1000;
+        await saveReservation({
+          id: 'res-' + Date.now(),
+          productId: prod.id,
+          productName: prod.name,
+          unitPrice: prod.price,
+          quantity: qty,
+          scheduledDate,
+          createdAt: Date.now(),
+          expiresAt: expiresAtMs,
+          sellerId: state.currentUser.id,
+          sellerName: state.currentUser.name,
+          customerName: $('res-customer').value.trim(),
+          status: 'ACTIVE'
+        });
+        await publishActivity('RESERVE', `Apartado: ${qty}x ${prod.name}`, `Para el ${scheduledDate} por ${state.currentUser.name}`);
+        closeModal('reserve-modal');
+        showToast('Apartado programado', `${qty}x ${prod.name} para el ${scheduledDate}.`, 'success');
+      });
+
+      window.confirmReservationSale = async function(resId) {
+        const res = state.reservations.find(r => r.id === resId);
+        if (!res || res.status !== 'ACTIVE') return;
+        await saveReservation({ ...res, status: 'CONFIRMED', confirmedAt: Date.now() });
+        const total = res.quantity * res.unitPrice;
+        await saveSale({
+          id: 'sale-' + Date.now(),
+          productId: res.productId,
+          productName: res.productName,
+          quantity: res.quantity,
+          totalAmount: total,
+          origin: 'Apartado Confirmado',
+          sellerName: res.sellerName,
+          customerName: res.customerName,
+          timestamp: Date.now()
+        });
+        await publishActivity('SALE', `Apartado vendido: ${res.quantity}x ${res.productName}`, `Cerrado por $${total.toFixed(2)} (${res.sellerName})`);
+        showToast('¡Venta confirmada!', `${res.quantity}x ${res.productName} cerrada.`, 'success');
+      };
+
+      window.cancelReservation = async function(resId) {
+        const res = state.reservations.find(r => r.id === resId);
+        if (!res || res.status !== 'ACTIVE') return;
+        await saveReservation({ ...res, status: 'CANCELLED', cancelledAt: Date.now() });
+        const prod = state.products.find(p => p.id === res.productId);
+        if (prod) await saveProduct({ ...prod, availableStock: Number(prod.availableStock) + Number(res.quantity) });
+        showToast('Apartado devuelto', `Las ${res.quantity} unidades regresaron al stock.`, 'info');
+      };
+
+      const sidebar = $('sidebar');
+      const sidebarOverlay = $('sidebar-overlay');
+      function openMobileSidebar() { sidebar.classList.remove('-translate-x-full'); sidebarOverlay.classList.remove('hidden'); }
+      function closeMobileSidebar() { sidebar.classList.add('-translate-x-full'); sidebarOverlay.classList.add('hidden'); }
+      $('open-sidebar-btn').addEventListener('click', openMobileSidebar);
+      $('close-sidebar-btn').addEventListener('click', closeMobileSidebar);
+      sidebarOverlay.addEventListener('click', closeMobileSidebar);
+
+      loadSavedCredentialForThisDevice();
+
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(() => initCloudSyncDeferred(), { timeout: 600 });
+      } else {
+        setTimeout(initCloudSyncDeferred, 150);
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+EL RINCON DIGITAL - VERSION CON SINCRONIZACION REFORZADA
+
+CAMBIOS REALIZADOS
+- Se conserva el proyecto Firebase existente y la ruta de colecciones actual.
+- Se comprueba que las seis colecciones reciban una confirmacion desde el servidor antes de permitir iniciar sesion.
+- El indicador de estado ahora distingue entre conectando, sincronizando, conectado y sin conexion.
+- Se agregaron manejadores de error a las escuchas en tiempo real de Firestore.
+- Las escuchas actualizan el estado incluso cuando una coleccion esta vacia; ya no conservan silenciosamente datos viejos del cache.
+- Si una coleccion remota esta vacia, se migra el cache local de ese primer dispositivo una sola vez; no se sobrescriben colecciones que ya tengan documentos.
+- Los errores de escritura/eliminacion se registran y se muestran al usuario.
+- Se quitó la visualizacion de contraseñas en texto claro en la lista de usuarios.
+
+PUBLICACION
+1. Descomprime este ZIP.
+2. Publica el contenido de la carpeta "El Rinco Digital" en el mismo proyecto de Cloudflare Workers & Pages que ya utilizas.
+3. Abre la URL publicada y espera a que aparezca "Nube conectada · Sincronización activa".
+4. Después inicia sesión. Si la nube no confirma las seis colecciones, la página no permitirá iniciar sesión para evitar trabajar como si estuviera sincronizada cuando no lo está.
+
+IMPORTANTE SOBRE SEGURIDAD
+La aplicación original usa un inicio de sesión propio dentro del HTML y guarda contraseñas en los documentos de usuarios de Firestore. Ocultar las contraseñas en la interfaz no corrige ese diseño. Las reglas actuales que permiten read/write a cualquier usuario autenticado anónimamente tampoco protegen los datos frente a visitantes. Antes de usarla con datos reales, hay que migrar las cuentas a Firebase Authentication (correo/contraseña) y restringir Firestore por UID/rol. También cambia la contraseña de administrador que estaba incluida en el HTML original, porque ya quedó expuesta en el archivo compartido.
+
+ALCANCE DE LA VALIDACION
+Se validó la sintaxis JavaScript y la integridad del ZIP. La sincronización real debe confirmarse después de publicar en Cloudflare y conectarse al proyecto Firebase; no es posible garantizar el resultado de red/permisos desde una revisión local.
